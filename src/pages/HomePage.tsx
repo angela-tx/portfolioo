@@ -20,7 +20,7 @@ export const HomePage = () => (
           </h1>
           <div className="mt-5 flex flex-col gap-4 text-[14px] font-geist tracking-[-0.02em] leading-[1.6] sm:text-[17px]">
             <p className="text-primary animate-fade-in-up" style={{ animationDelay: '120ms' }}>
-              I’m a storyteller who loves turning ideas into products people enjoy.{' '}
+              I’m a storyteller who loves turning ideas into experiences people enjoy.{' '}
               <span className="md:block">Outside of work, you can find me on a mountain or in the dance studio ٩(ᵔᴗᵔ )و</span>
             </p>
             <p className="text-primary animate-fade-in-up" style={{ animationDelay: '160ms' }}>
