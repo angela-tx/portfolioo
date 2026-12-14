@@ -11,13 +11,11 @@ import { TimelineSection } from '../components/TimelineSection'
 const Introduction = () => {
   const [preview, setPreview] = useState<Preview | null>(null)
 
-  const photoLink = (name: Preview) => (
-    <button
-      type="button"
-      className="whitespace-nowrap text-link underline decoration-skyward underline-offset-4 hover:decoration-current"
-      aria-label={`${name} — preview photo`}
+  const previewText = (name: Preview) => (
+    <span
+      tabIndex={0}
+      className="cursor-default whitespace-nowrap text-link underline decoration-skyward underline-offset-4 hover:decoration-current"
       aria-controls="intro-photos"
-      aria-pressed={preview === name}
       onPointerEnter={(event) => {
         if (event.pointerType === 'mouse') setPreview(name)
       }}
@@ -28,13 +26,12 @@ const Introduction = () => {
         if (event.currentTarget.matches(':focus-visible')) setPreview(name)
       }}
       onBlur={() => setPreview((current) => current === name ? null : current)}
-      onClick={() => setPreview((current) => current === name ? null : name)}
       onKeyDown={(event) => {
         if (event.key === 'Escape') setPreview(null)
       }}
     >
       {name}
-    </button>
+    </span>
   )
 
   return (
@@ -42,7 +39,7 @@ const Introduction = () => {
       <div className="grid w-full items-start gap-5 md:grid-cols-[minmax(0,1fr)_40%] md:gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:gap-[26px]">
         <div className="page-intro">
           <h1
-            className="text-[clamp(46px,14vw,60px)] text-headline leading-[1.05] animate-fade-in-up sm:text-[clamp(64px,8vw,96px)]"
+            className="animate-fade-in-up"
             style={{ animationDelay: '40ms' }}
           >
             hi, i&apos;m angela!
@@ -50,8 +47,8 @@ const Introduction = () => {
           <div className="flex flex-col gap-4 text-[16px] font-geist tracking-[-0.02em] leading-[1.6] sm:text-[17px]">
             <p className="text-ink text-balance animate-fade-in-up" style={{ animationDelay: '120ms' }}>
               I’m a storyteller who likes turning ideas into experiences and products people enjoy.
-              Outside of work, you can find me on a {photoLink('mountain')} or in the{' '}
-              <span className="whitespace-nowrap">{photoLink('dance studio')} ٩(ᵔᴗᵔ )و</span>
+              Outside of work, you can find me on a {previewText('mountain')} or in the{' '}
+              <span className="whitespace-nowrap">{previewText('dance studio')} ٩(ᵔᴗᵔ )و</span>
             </p>
           </div>
         </div>

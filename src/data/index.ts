@@ -69,14 +69,7 @@ export const allProjects: FeaturedProject[] = [
             '/project-bakd.png',
         category: 'Marketing',
     },
-    {
-        id: 'marketing-association-membership-portal',
-        title: 'Marketing Association Membership Portal',
-        description: 'A digital hub for 400+ club members to access events',
-        image:
-            '/project-maportal.png',
-        category: 'Product',
-    },
+    featuredProjects[2],
     {
         id: 'hootsuite',
         title: 'Hootsuite Web Launch',
@@ -93,7 +86,14 @@ export const allProjects: FeaturedProject[] = [
             '/project-encore.png',
         category: 'Product',
     },
-    featuredProjects[2],
+    {
+        id: 'marketing-association-membership-portal',
+        title: 'Marketing Association Membership Portal',
+        description: 'A digital hub for 400+ club members to access events',
+        image:
+            '/project-maportal.png',
+        category: 'Product',
+    },
     {
         id: 'doomagotchi',
         title: 'Doomagotchi',
