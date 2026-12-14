@@ -1,3 +1,5 @@
+import { GlossySticker } from './GlossySticker'
+
 type ContactSectionProps = {
   showCoffee?: boolean
 }
@@ -13,18 +15,15 @@ export const ContactSection = ({ showCoffee = false }: ContactSectionProps) => (
           My inbox and LinkedIn DMs are always open, let&apos;s grab coffee sometime (๑ᵔ⤙ᵔ๑)
         </p>
         {showCoffee && (
-          <svg
-            aria-hidden="true"
+          <GlossySticker
+            className="coffee-sticker absolute right-1 top-1/2 w-14 -translate-y-1/2 sm:right-5 sm:w-[76px]"
+            src="/stickers/iced-coffee.jpeg"
             viewBox="155 407 364 496"
-            className="absolute right-1 top-1/2 w-14 -translate-y-1/2 rotate-[9deg] drop-shadow-[0_2px_2px_#34476938] sm:right-5 sm:w-[76px]"
-          >
-            <defs>
-              <path id="iced-coffee" d="M184 482Q184 469 230 461L245 445Q250 439 260 444L279 452L322 437Q333 432 341 450L352 441L373 435Q379 434 426 459Q491 467 490 483Q490 491 474 496L470 531L465 539L436 788L426 851C424 882 250 883 248 851L236 786L208 537L201 503L200 497Q184 491 184 482Z" />
-              <clipPath id="coffee-cutout"><use href="#iced-coffee" /></clipPath>
-            </defs>
-            <use href="#iced-coffee" fill="white" stroke="white" strokeWidth="48" strokeLinejoin="round" />
-            <image href="/stickers/iced-coffee.jpeg" width="675" height="1200" clipPath="url(#coffee-cutout)" />
-          </svg>
+            width={675}
+            height={1200}
+            border={48}
+            contour="M184 482Q184 469 230 461L245 445Q250 439 260 444L279 452L322 437Q333 432 341 450L352 441L373 435Q379 434 426 459Q491 467 490 483Q490 491 474 496L470 531L465 539L436 788L426 851C424 882 250 883 248 851L236 786L208 537L201 503L200 497Q184 491 184 482Z"
+          />
         )}
       </div>
     </div>

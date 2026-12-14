@@ -23,7 +23,6 @@ export function PhotoDiary() {
             type="button"
             key={photo.src}
             className="diary-print"
-            data-tape={photo.tape}
             aria-label={`Enlarge photo — ${photo.caption}`}
             aria-haspopup="dialog"
             onClick={() => {
@@ -31,8 +30,10 @@ export function PhotoDiary() {
               dialog.current?.showModal()
             }}
           >
-            <span className="block h-full overflow-hidden">
-              <img className={`diary-photo ${photo.crop ?? ''}`} src={photo.src} alt="" loading="lazy" />
+            <span className="diary-frame" data-tape={photo.tape}>
+              <span className="block h-full overflow-hidden">
+                <img className={`diary-photo ${photo.crop ?? ''}`} src={photo.src} alt="" loading="lazy" />
+              </span>
             </span>
             {photo.sticker && <img className="diary-sticker" src={`/marks/${photo.sticker}.svg`} alt="" />}
           </button>

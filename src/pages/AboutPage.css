@@ -1,4 +1,5 @@
 .about {
+  --sticker-shadow: drop-shadow(0 3px 3px #3447693b);
   --handwriting: 'Reenie Beanie', 'Bradley Hand', cursive;
   color: theme('colors.ink');
   font-size: 16px;
@@ -25,7 +26,7 @@
   overflow-clip-margin: 12px;
 }
 
-.portrait img {
+.portrait img, .portrait-drawing {
   position: absolute;
   inset: 0;
   margin: auto;
@@ -35,23 +36,30 @@
 }
 
 .portrait .portrait-drawing {
-  /* The figure occupies the middle 490px of the 736px transparent canvas. */
   inset: 50% auto auto 50%;
   translate: -50% -50%;
-  height: 139%;
-  max-width: none;
-  pointer-events: none;
-  filter: url(#sticker-outline) drop-shadow(0 2px 2px #3447692e);
+  height: 93%;
+  aspect-ratio: 227 / 492;
+  --tilt: 0deg;
 }
 
-.sticker svg {
+.glossy-sticker { perspective: 900px; }
+.glossy-sticker svg {
   pointer-events: none;
-  transform: rotateY(0deg) rotate(var(--tilt));
+  transform: rotateX(0deg) rotateY(0deg) rotate(var(--tilt)) scale(1);
   width: 100%;
-  filter: url(#sticker-outline) drop-shadow(0 2px 2px #3447692e);
+}
+
+.coffee-sticker { --tilt: 9deg; }
+.coffee-sticker svg { filter: var(--sticker-shadow); }
+.sticker-gloss { opacity: 0; }
+
+.sticker svg, .portrait-drawing svg {
+  filter: url(#sticker-outline) var(--sticker-shadow);
 }
 
 .portrait .portrait-photo {
+  pointer-events: none;
   height: 94%;
   object-fit: contain;
   transform: rotateY(-180deg);
@@ -60,7 +68,7 @@
 }
 
 .portrait[aria-pressed=true] .portrait-photo { transform: rotateY(0deg); }
-.portrait[aria-pressed=true] .portrait-drawing { transform: rotateY(180deg); }
+.portrait[aria-pressed=true] .portrait-drawing { transform: rotateY(180deg); pointer-events: none; }
 
 .favourites {
   grid-template-columns: 31% minmax(0, 1fr);
@@ -89,7 +97,6 @@
 
 
 .sticker {
-  perspective: 900px;
   position: absolute;
   display: grid;
   place-items: center;
@@ -166,12 +173,41 @@
 .hiking-print[aria-pressed=true] .print-front { transform: rotateY(180deg); }
 .hiking-print[aria-pressed=true] .print-back { transform: rotateY(0deg); }
 
+@keyframes sticker-arrival {
+  from { opacity: 0; scale: .94; rotate: -4deg; }
+  to { opacity: 1; scale: 1; rotate: 0deg; }
+}
+
+@keyframes intro-arrival {
+  from { opacity: 0; translate: 0 5px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .glossy-sticker svg { transition: transform .32s cubic-bezier(.2,.75,.3,1); }
+  .glossy-sticker:hover svg {
+    transform: rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg)) rotate(var(--tilt)) scale(1.03);
+    transition-duration: .16s;
+  }
+  .glossy-sticker mask rect { transition: opacity .16s cubic-bezier(.2,.75,.3,1); }
+  .sticker-gloss { transition: opacity .32s ease-out; }
+  .glossy-sticker:hover .sticker-gloss { opacity: 1; transition-duration: .16s; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .about-intro h1 { animation: intro-arrival .35s ease-out backwards; }
+  .about-intro .page-intro > div { animation: intro-arrival .35s ease-out 80ms backwards; }
+  .portrait { animation: sticker-arrival .4s ease-out 150ms backwards; }
+  .sticker-set.awaiting-entry .sticker, .coffee-sticker.awaiting-entry { opacity: 0; }
+  .sticker-set.in-view .sticker, .coffee-sticker.in-view {
+    animation: sticker-arrival .38s cubic-bezier(.2,.75,.3,1) var(--delay, 0ms) backwards;
+  }
+  .sticker-sony { --delay: 220ms; }
+  .sticker-spider-gwen { --delay: 300ms; }
+  .sticker-heytea { --delay: 380ms; }
+  .sticker-gum { --delay: 460ms; }
   .sticker-group, .interest-photo { transition: opacity .16s ease; }
-  .portrait img, .print-front, .print-back { transition: transform .45s ease; }
-  .sticker svg { transition: transform .3s ease; }
-  .portrait:not([aria-pressed=true]):hover .portrait-drawing { transform: rotateY(12deg); }
-  .sticker:hover svg { transform: rotateY(12deg) rotate(var(--tilt)); }
+  .portrait img, .portrait-drawing, .print-front, .print-back { transition: transform .45s ease; }
   .photo-roll { scroll-behavior: smooth; }
 }
 
