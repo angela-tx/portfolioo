@@ -7,9 +7,7 @@
 @media (min-width: 640px) { .about { font-size: 17px; } }
 
 .about-intro p { color: inherit; }
-.about h1 { color: theme('colors.headline'); line-height: 1.05; }
 .about h2 { color: theme('colors.title'); line-height: 1.15; }
-.about h1 { font-size: clamp(46px, 7vw, 76px); }
 .about h2 { font-size: clamp(26px, 4vw, 30px); }
 
 .about-intro, .favourites {

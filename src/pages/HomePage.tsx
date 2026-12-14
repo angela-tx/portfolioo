@@ -39,7 +39,7 @@ const Introduction = () => {
       <div className="grid w-full items-start gap-5 md:grid-cols-[minmax(0,1fr)_40%] md:gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:gap-[26px]">
         <div className="page-intro">
           <h1
-            className="text-[clamp(46px,14vw,60px)] text-headline leading-[1.05] animate-fade-in-up sm:text-[clamp(64px,8vw,96px)]"
+            className="animate-fade-in-up"
             style={{ animationDelay: '40ms' }}
           >
             hi, i&apos;m angela!

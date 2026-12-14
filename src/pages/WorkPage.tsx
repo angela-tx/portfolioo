@@ -10,7 +10,7 @@ export const WorkPage = () => {
       <HomeCursorTrail />
       <section className="page-intro">
         <h1
-          className="max-w-[760px] text-[clamp(46px,7vw,76px)] text-headline leading-[1.05] animate-fade-in-up"
+          className="max-w-[760px] animate-fade-in-up"
           style={{ animationDelay: '40ms' }}
         >
           project portfolio
