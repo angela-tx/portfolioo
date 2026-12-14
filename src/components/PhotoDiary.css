@@ -82,14 +82,14 @@
 
 @media (max-width: 639px) {
   .diary {
-    aspect-ratio: auto;
-    grid-template: auto / repeat(2, minmax(0, 1fr));
-    gap: 6cqw;
-    padding: 0 3%;
+    aspect-ratio: 1 / 1.12;
+    grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+    gap: 5% 4%;
+    padding: 0 2%;
   }
-  .diary .diary-print:nth-child(n) { grid-area: auto; aspect-ratio: 1; }
-  .diary .diary-print:is(:first-child, :last-of-type) { grid-column: 1 / -1; aspect-ratio: 1.85; }
-  .diary .diary-print:last-of-type { aspect-ratio: 1.5; }
-  .diary-note { grid-area: 2 / 1 / auto / -1; font-size: 22px; }
-  .diary-sticker { width: 13cqw; }
+  .diary .diary-print:nth-child(n) { grid-area: auto; }
+  .diary .diary-print:is(:first-child, :last-of-type) { grid-column: span 2; }
+  .diary .diary-print:last-of-type .diary-photo { object-position: center 51%; }
+  .diary-note { grid-area: 3 / 1; text-align: center; font-size: clamp(18px, 6cqw, 24px); }
+  .diary-sticker { width: 11cqw; right: -2cqw; bottom: -3cqw; }
 }
