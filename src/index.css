@@ -42,6 +42,29 @@
     overflow-wrap: anywhere;
   }
 
+  @media (max-width: 639px) {
+    .project-grid { row-gap: 36px; }
+
+    /* Share thumbnail, title and award rows across each pair of cards. */
+    .project-grid > a {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 8px;
+    }
+
+    .project-grid .project-details { display: contents; }
+    .project-grid .project-thumbnail > :is(img, video) { aspect-ratio: 3 / 2; }
+    .project-grid .project-details h3 { margin: 0; }
+    .project-grid .project-name { display: block; font-weight: 500; }
+    .project-grid .project-summary {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.875rem;
+      color: #414857;
+    }
+  }
+
   .page-intro {
     @apply flex flex-col gap-5 md:gap-7;
   }

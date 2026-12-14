@@ -29,19 +29,18 @@ export const WorkPage = () => {
             const cardContent = projectCardContent[project.id]
 
             return (
-              <div key={project.id} className="min-w-0">
-                <ProjectCard
-                  project={project}
-                  animate={false}
-                  compactOnMobile
-                  displayTitle={cardContent.title}
-                  supportingLine={cardContent.accolade}
-                  supportingIcon={cardContent.icon}
-                  projectMetadataSupportingStyle
-                  showCategory={false}
-                  showDescription={false}
-                />
-              </div>
+              <ProjectCard
+                key={project.id}
+                project={project}
+                animate={false}
+                compactOnMobile
+                displayTitle={cardContent.title}
+                supportingLine={cardContent.accolade}
+                supportingIcon={cardContent.icon}
+                projectMetadataSupportingStyle
+                showCategory={false}
+                showDescription={false}
+              />
             )
           })}
         </div>

@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { GlossySticker } from '../components/GlossySticker'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { HomeCursorTrail } from '../components/HomeCursorTrail'
 import { ContactSection } from '../components/ContactSection'
 import { PhotoDiary } from '../components/PhotoDiary'
@@ -55,7 +56,14 @@ const Portrait = () => {
           </filter>
         </defs>
       </svg>
-      <img className="portrait-drawing" src="/stickers/sprout.png" alt="Seated green figurine with a sprout on its head" aria-hidden={showPhoto} />
+      <GlossySticker
+        className="portrait-drawing"
+        label={showPhoto ? undefined : 'Seated green figurine with a sprout on its head'}
+        src="/stickers/sprout.png"
+        viewBox="254 115 227 492"
+        width={736}
+        height={736}
+      />
       <img className="portrait-photo" src="/angela-portrait.jpg" alt="Angela Huang" aria-hidden={!showPhoto} />
     </button>
   )
@@ -108,23 +116,13 @@ const Favourites = () => {
       </div>
       <div className="sticker-set">
         <div className="sticker-group" role="group" aria-label="Favourite things" aria-hidden={!!preview}>
-          {stickers.map(({ id, label, viewBox, width, height, contour }) => (
-            <div
+          {stickers.map(({ id, ...sticker }) => (
+            <GlossySticker
               key={id}
-              role="img"
+              {...sticker}
               className={`sticker sticker-${id}`}
-              aria-label={label}
-            >
-              <svg viewBox={viewBox} aria-hidden="true">
-                {contour && <clipPath id={id + '-cutout'}><path d={contour} /></clipPath>}
-                <image
-                  href={id === 'gum' ? '/stickers/gum.avif' : `/stickers/${id}.png`}
-                  width={width}
-                  height={height}
-                  clipPath={contour ? `url(#${id}-cutout)` : undefined}
-                />
-              </svg>
-            </div>
+              src={id === 'gum' ? '/stickers/gum.avif' : `/stickers/${id}.png`}
+            />
           ))}
         </div>
         <div id="interest-photos" aria-live="polite">
@@ -212,28 +210,48 @@ const PhotoRoll = () => {
   )
 }
 
-export const AboutPage = () => (
-  <div className="about page-sections">
-    <HomeCursorTrail />
-    <section className="about-intro">
-      <div className="page-intro">
-        <h1>behind the scenes</h1>
-        <div className="grid gap-4">
-          <p>
-            I study Marketing and Business Technology Management @ UBC. I’m happiest working with people
-            who challenge me to think bigger and trust me to make things happen!
-          </p>
-          <p>
-            Life outside of work drives my ambition and makes me a better thinker.
-            I like to find balance through building good community.
-          </p>
+export const AboutPage = () => {
+  const page = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.replace('awaiting-entry', 'in-view')
+        observer.unobserve(entry.target)
+      }
+    })
+    page.current?.querySelectorAll('.sticker-set, .coffee-sticker').forEach(el => {
+      el.classList.add('awaiting-entry')
+      observer.observe(el)
+    })
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div ref={page} className="about page-sections">
+      <HomeCursorTrail />
+      <section className="about-intro">
+        <div className="page-intro">
+          <h1>behind the scenes</h1>
+          <div className="grid gap-4">
+            <p>
+              I study Marketing and Business Technology Management @ UBC. I’m happiest working with people
+              who challenge me to think bigger and trust me to make things happen!
+            </p>
+            <p>
+              Life outside of work drives my ambition and makes me a better thinker.
+              I like to find balance through building good community.
+            </p>
+          </div>
         </div>
-      </div>
-      <Portrait />
-    </section>
-    <Favourites />
-    <PhotoRoll />
-    <PhotoDiary />
-    <ContactSection showCoffee />
-  </div>
-)
+        <Portrait />
+      </section>
+      <Favourites />
+      <PhotoRoll />
+      <PhotoDiary />
+      <ContactSection showCoffee />
+    </div>
+  )
+}
