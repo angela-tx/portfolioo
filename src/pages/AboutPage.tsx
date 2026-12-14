@@ -75,7 +75,7 @@ const Favourites = () => {
       <div>
         <h2>currently into...</h2>
         <ul
-          className="mt-5 grid w-fit list-disc pl-5 marker:text-skyward"
+          className="mt-5 grid w-fit cursor-default list-disc pl-5 marker:text-skyward"
           onPointerLeave={(event) => {
             if (event.pointerType === 'mouse') setPreview(undefined)
           }}
@@ -88,22 +88,20 @@ const Favourites = () => {
                 if (event.pointerType === 'mouse') setPreview(photo)
               }}
             >
-              <button
-                type="button"
+              <span
+                tabIndex={0}
                 className="text-link underline decoration-skyward underline-offset-4 hover:decoration-current"
-                aria-pressed={preview === photo}
                 aria-controls="interest-photos"
                 onFocus={(event) => {
                   if (event.currentTarget.matches(':focus-visible')) setPreview(photo)
                 }}
                 onBlur={() => setPreview(current => current === photo ? undefined : current)}
-                onClick={() => setPreview(current => current === photo ? undefined : photo)}
                 onKeyDown={(event) => {
                   if (event.key === 'Escape') setPreview(undefined)
                 }}
               >
                 {label}
-              </button>{note}
+              </span>{note}
             </li>
           ))}
         </ul>
