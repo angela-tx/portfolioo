@@ -163,6 +163,25 @@ const HikingPrint = ({ hike, flipped, onFlip }: HikingPrintProps) => {
 const PhotoRoll = () => {
   const roll = useRef<HTMLDivElement>(null)
   const [openImage, setOpenImage] = useState<string>()
+  const [atStart, setAtStart] = useState(true)
+  const [atEnd, setAtEnd] = useState(false)
+
+  useLayoutEffect(() => {
+    const strip = roll.current
+    if (!strip) return
+    const updateArrows = () => {
+      setAtStart(strip.scrollLeft <= 1)
+      setAtEnd(strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1)
+    }
+    updateArrows()
+    const observer = new ResizeObserver(updateArrows)
+    observer.observe(strip)
+    strip.addEventListener('scroll', updateArrows)
+    return () => {
+      observer.disconnect()
+      strip.removeEventListener('scroll', updateArrows)
+    }
+  }, [])
 
   useEffect(() => {
     if (!openImage) return
@@ -192,8 +211,8 @@ const PhotoRoll = () => {
       <div className="flex items-center justify-between">
         <h2 id="mountains-title">mountains explored: {hikes.length}</h2>
         <div className="photo-controls flex shrink-0 gap-1">
-          <button type="button" aria-label="Previous photos" onClick={() => move(-1)}>←</button>
-          <button type="button" aria-label="Next photos" onClick={() => move(1)}>→</button>
+          <button type="button" aria-label="Previous photos" disabled={atStart} onClick={() => move(-1)}>←</button>
+          <button type="button" aria-label="Next photos" disabled={atEnd} onClick={() => move(1)}>→</button>
         </div>
       </div>
       <div ref={roll} className="photo-roll" tabIndex={0} role="region" aria-label="Hiking photos">
