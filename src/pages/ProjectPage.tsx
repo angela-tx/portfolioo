@@ -4,13 +4,71 @@ import { projectStories } from '../data'
 import { projectCardContent } from '../data/projectCardContent'
 import { StorySection } from '../components/StorySection'
 
+const BlueprintRecap = () => {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [started, setStarted] = useState(false)
+  const [failed, setFailed] = useState(false)
+
+  const play = async () => {
+    const video = videoRef.current
+    if (!video) return
+    video.focus({ preventScroll: true })
+    try {
+      await video.play()
+    } catch {
+      // Leave native controls available if the browser blocks scripted playback.
+      setStarted(true)
+    }
+  }
+
+  return (
+    <figure className="flex flex-col gap-3">
+      <div className="relative aspect-video overflow-hidden rounded-[6px] bg-ink">
+        <video
+          ref={videoRef}
+          className="block h-full w-full object-contain"
+          src="/blueprint-closing.mp4"
+          poster="/project-blueprint.webp"
+          aria-label="BluePrint conference recap"
+          preload="metadata"
+          playsInline
+          controls={started}
+          controlsList="nodownload noplaybackrate"
+          disablePictureInPicture
+          tabIndex={started ? 0 : -1}
+          onPlay={() => setStarted(true)}
+          onError={() => setFailed(true)}
+        />
+        {!started && !failed && (
+          <button
+            type="button"
+            onClick={play}
+            aria-label="Play BluePrint conference recap"
+            className="group absolute inset-0 grid place-items-center focus-visible:outline-offset-[-4px]"
+          >
+            <span className="grid h-14 w-14 place-items-center rounded-full bg-ink/95 text-white ring-1 ring-white/70 transition-colors group-hover:bg-title group-focus-visible:ring-4 sm:h-16 sm:w-16">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7 4.5L19 12L7 19.5Z" />
+              </svg>
+            </span>
+          </button>
+        )}
+      </div>
+      <figcaption className="text-left text-[14px] text-primary">
+        Conference recap video by Ali Hosseini with BizTech media
+        {failed && (
+          <span role="alert" className="mt-2 block">
+            Video unavailable. <a className="text-link underline" href="/blueprint-closing.mp4">Open the video directly</a>
+          </span>
+        )}
+      </figcaption>
+    </figure>
+  )
+}
+
 export const ProjectPage = () => {
   const { slug } = useParams()
   const story = projectStories.find((item) => item.id === slug)
-  const videoRef = useRef<HTMLVideoElement | null>(null)
-  const [isPlaying, setIsPlaying] = useState(false)
-  const [progress, setProgress] = useState(0)
-
   useEffect(() => {
     if (!slug) return
     const html = document.documentElement
@@ -38,53 +96,6 @@ export const ProjectPage = () => {
   const heroWrapperClass = isBlueprint
     ? 'overflow-hidden rounded-[6px]'
     : 'overflow-hidden rounded-[6px] border border-[#d8d6ea] bg-white shadow-soft'
-
-  const handleVideoToggle = async () => {
-    const video = videoRef.current
-    if (!video) return
-
-    if (video.paused || video.ended) {
-      try {
-        await video.play()
-      } catch {
-        setIsPlaying(false)
-      }
-    } else {
-      video.pause()
-    }
-  }
-
-  const handleLoadedMetadata = () => {
-    const video = videoRef.current
-    if (video && Number.isFinite(video.duration) && video.duration > 0) {
-      setProgress(video.currentTime / video.duration)
-    }
-  }
-
-  const handleTimeUpdate = () => {
-    const video = videoRef.current
-    if (video && Number.isFinite(video.duration) && video.duration > 0) {
-      setProgress(video.currentTime / video.duration)
-    }
-  }
-
-  const handleSeek = (event: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-    const video = videoRef.current
-    if (!video || !Number.isFinite(video.duration) || video.duration <= 0) return
-    const rect = event.currentTarget.getBoundingClientRect()
-    const ratio = Math.min(Math.max((event.clientX - rect.left) / rect.width, 0), 1)
-    video.currentTime = ratio * video.duration
-    setProgress(ratio)
-  }
-
-  const handleWheelSeek = (event: React.WheelEvent<HTMLVideoElement>) => {
-    const video = videoRef.current
-    if (!video || !Number.isFinite(video.duration) || video.duration <= 0) return
-    const deltaSeconds = event.deltaY > 0 ? -5 : 5
-    const newTime = Math.min(Math.max(video.currentTime + deltaSeconds, 0), video.duration)
-    video.currentTime = newTime
-    setProgress(newTime / video.duration)
-  }
 
   const achievementLabel =
     story.id === 'banana-art-lab'
@@ -165,7 +176,7 @@ export const ProjectPage = () => {
             {compactMetadata}
           </div>
 
-          <div className="border-t border-[#d8d6ea] pt-6">
+          <div className="pt-6">
             <p className="font-body text-[17px] leading-[1.7] text-primary">{story.summary}</p>
           </div>
         </div>
@@ -173,72 +184,7 @@ export const ProjectPage = () => {
 
       <div className={heroWrapperClass}>
         {isBlueprint ? (
-          <>
-            <figure className="flex flex-col gap-3">
-              <div className="relative aspect-[16/9] w-full group">
-                <video
-                  ref={videoRef}
-                  key={story.id}
-                  className="h-full w-full cursor-pointer object-cover"
-                  src="/blueprint-closing.mp4"
-                poster="/project-blueprint.webp"
-                playsInline
-                onClick={handleVideoToggle}
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
-                onLoadedMetadata={handleLoadedMetadata}
-                onTimeUpdate={handleTimeUpdate}
-                onEnded={() => setIsPlaying(false)}
-                onWheel={handleWheelSeek}
-              />
-                {!isPlaying ? (
-                  <button
-                    type="button"
-                    onClick={handleVideoToggle}
-                    className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 text-white shadow-lg transition hover:bg-black/80"
-                    aria-label="Play video"
-                  >
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                      <path d="M7 4.5L19 12L7 19.5V4.5Z" fill="currentColor" />
-                    </svg>
-                  </button>
-                ) : null}
-                <div className="pointer-events-auto absolute inset-x-0 bottom-0 flex w-full md:bottom-12 items-center gap-3 bg-white/45 px-4 py-2 md:opacity-0 transition-opacity duration-200 backdrop-blur-sm group-hover:opacity-100 group-focus-within:opacity-100">
-                  <div className="flex items-center gap-3 w-full">
-                    <button
-                      type="button"
-                      onClick={handleVideoToggle}
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-[rgba(12,10,29,0.08)] text-primary transition hover:bg-[rgba(12,10,29,0.12)]"
-                      aria-label={isPlaying ? 'Pause video' : 'Play video'}
-                    >
-                      {isPlaying ? (
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                          <path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor" />
-                        </svg>
-                      ) : (
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                          <path d="M7 5l12 7-12 7V5z" fill="currentColor" />
-                        </svg>
-                      )}
-                    </button>
-                    <div
-                      className="relative h-2 flex-1 cursor-pointer overflow-hidden rounded-full bg-[rgba(12,10,29,0.12)]"
-                      onClick={handleSeek}
-                      aria-label="Seek video"
-                    >
-                      <div
-                        className="h-full rounded-full bg-[#65638f] transition-[width] duration-150"
-                        style={{ width: `${Math.min(Math.max(progress, 0), 1) * 100}%` }}
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <figcaption className="text-left text-[14px] text-primary">
-                Conference recap video by Ali Hosseini with BizTech media
-              </figcaption>
-            </figure>
-          </>
+          <BlueprintRecap />
         ) : (
           <img className="h-full w-full object-cover" src={story.hero} alt={`${caseStudyTitle} hero`} loading="lazy" />
         )}

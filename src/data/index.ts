@@ -105,17 +105,19 @@ export const allProjects: FeaturedProject[] = [
 
 export const leadership: ExperienceItem[] = [
   {
-    role: 'Product Manager | Previously Studios Consultant @ UBC Marketing Association',
+    role: 'Marketing Coordinator | Previously Sponsorships @ Unlimited Dance Club',
     dates: '2025 - Present',
     detail: '',
   },
   {
-    role: 'Marketing Coordinator | Previously Sponsorships @ Unlimited Dance Club',
+    role: 'Product Manager | Previously Studios Consultant @ UBC Marketing Association',
+    link: '/work/marketing-association-membership-portal',
     dates: '2025 - Present',
     detail: '',
   },
     {
     role: 'Marketing Director | Previously Conference Director, First Year Representative @ UBC BizTech',
+    link: '/work/blueprint',
     dates: '2024 - Present',
     detail: '',
   }

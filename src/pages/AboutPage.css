@@ -114,7 +114,12 @@
   border-radius: 50%;
 }
 
-.photo-controls button:hover { background: #eef4fc; }
+.photo-controls button:enabled:hover { background: #eef4fc; }
+.photo-controls button:disabled { opacity: .24; cursor: default; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-controls button { transition: opacity .2s ease; }
+}
 
 .photo-roll {
   display: flex;
