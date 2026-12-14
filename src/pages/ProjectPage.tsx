@@ -128,7 +128,7 @@ export const ProjectPage = () => {
   )
 
   return (
-    <div className="flex flex-col gap-12">
+    <div className="flex flex-col gap-10 md:gap-12">
       <div className="flex flex-col gap-8">
         <div className="flex flex-wrap items-center justify-between gap-3 text-[12px] uppercase tracking-[0.12em] text-muted">
           <div className="flex flex-wrap items-center gap-3">
@@ -160,7 +160,7 @@ export const ProjectPage = () => {
         </div>
 
         <div className="flex flex-col gap-6">
-          <div className="flex flex-col gap-4">
+          <div className="page-intro">
             <h1 className="max-w-[920px] text-[clamp(38px,5vw,68px)] leading-[1.05] text-title">{caseStudyTitle}</h1>
             {compactMetadata}
           </div>
@@ -203,7 +203,7 @@ export const ProjectPage = () => {
                     </svg>
                   </button>
                 ) : null}
-                <div className="pointer-events-auto absolute inset-x-0 bottom-12 flex w-full items-center gap-3 bg-white/45 px-4 py-2 opacity-0 transition-opacity duration-200 backdrop-blur-sm group-hover:opacity-100 group-focus-within:opacity-100">
+                <div className="pointer-events-auto absolute inset-x-0 bottom-0 flex w-full md:bottom-12 items-center gap-3 bg-white/45 px-4 py-2 md:opacity-0 transition-opacity duration-200 backdrop-blur-sm group-hover:opacity-100 group-focus-within:opacity-100">
                   <div className="flex items-center gap-3 w-full">
                     <button
                       type="button"
