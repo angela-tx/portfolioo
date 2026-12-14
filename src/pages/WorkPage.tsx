@@ -8,7 +8,7 @@ export const WorkPage = () => {
   return (
     <div className="page-sections">
       <HomeCursorTrail />
-      <section className="page-intro gap-6 md:gap-8">
+      <section className="page-intro">
         <h1
           className="max-w-[760px] text-[clamp(46px,7vw,76px)] text-headline leading-[1.05] animate-fade-in-up"
           style={{ animationDelay: '40ms' }}

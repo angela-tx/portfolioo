@@ -6,7 +6,7 @@ const prints = [
   { src: '/prints/spikeball-summer.webp', caption: 'the summer i played spikeball', sticker: '02-moon-dust' },
   { src: '/prints/cafe.webp', caption: 'matcha for two', tape: 'lilac' },
   { src: '/prints/chengdu-hot-pot.webp', caption: 'chengdu hot pot', sticker: '01-wish', crop: 'scale-[1.32] origin-[50%_73%]' },
-  { src: '/prints/ubc-in-bloom.webp', caption: 'ubc in bloom', tape: 'blue' },
+  { src: '/prints/ubc-in-bloom.webp', caption: 'ubc in bloom 🌸', tape: 'blue' },
   { src: '/prints/pre-show.webp', caption: 'pre-show!!' },
 ]
 
