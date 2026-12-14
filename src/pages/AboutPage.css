@@ -1,0 +1,185 @@
+.about {
+  --handwriting: 'Reenie Beanie', 'Bradley Hand', cursive;
+  color: theme('colors.ink');
+  font-size: 16px;
+}
+
+@media (min-width: 640px) { .about { font-size: 17px; } }
+
+.about-intro p { color: inherit; }
+.about h1 { color: theme('colors.headline'); line-height: 1.05; }
+.about h2 { color: theme('colors.title'); line-height: 1.15; }
+.about h1 { font-size: clamp(46px, 7vw, 76px); }
+.about h2 { font-size: clamp(26px, 4vw, 30px); }
+
+.about-intro, .favourites {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 31%;
+  align-items: center;
+  gap: 6%;
+}
+
+.portrait {
+  position: relative;
+  perspective: 900px;
+  align-self: stretch;
+  overflow: clip;
+  overflow-clip-margin: 12px;
+}
+
+.portrait img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 100%;
+  backface-visibility: hidden;
+  transform: rotateY(0deg);
+}
+
+.portrait .portrait-drawing {
+  /* The figure occupies the middle 490px of the 736px transparent canvas. */
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  height: 139%;
+  max-width: none;
+  pointer-events: none;
+  filter: url(#sticker-outline) drop-shadow(0 2px 2px #3447692e);
+}
+
+.sticker svg {
+  pointer-events: none;
+  transform: rotateY(0deg) rotate(var(--tilt));
+  width: 100%;
+  filter: url(#sticker-outline) drop-shadow(0 2px 2px #3447692e);
+}
+
+.portrait .portrait-photo {
+  height: 94%;
+  object-fit: contain;
+  transform: rotateY(-180deg);
+  border: 7px solid white;
+  box-shadow: 0 3px 12px #213f6829;
+}
+
+.portrait[aria-pressed=true] .portrait-photo { transform: rotateY(0deg); }
+.portrait[aria-pressed=true] .portrait-drawing { transform: rotateY(180deg); }
+
+.favourites {
+  grid-template-columns: 31% minmax(0, 1fr);
+}
+
+.sticker-set {
+  grid-area: 1 / 1;
+  aspect-ratio: 1.13;
+  position: relative;
+}
+
+.sticker-group[aria-hidden=true], .interest-photo[aria-hidden=true] { opacity: 0; pointer-events: none; }
+
+.interest-photo {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 96%;
+  width: 85%;
+  object-fit: cover;
+  border: 6px solid #fbfbfa;
+  box-shadow: 0 3px 12px #213f6829;
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+
+
+.sticker {
+  perspective: 900px;
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+
+.sticker-sony { width: 49%; top: 3%; left: 10%; --tilt: -13deg; }
+.sticker-spider-gwen { width: 28%; top: 15%; right: 1%; --tilt: 16deg; }
+.sticker-heytea { width: 24%; bottom: -3%; right: 32%; --tilt: -8deg; }
+.sticker-gum { width: 26%; bottom: 11%; left: 6%; --tilt: 11deg; }
+
+.photo-controls button {
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  border-radius: 50%;
+}
+
+.photo-controls button:hover { background: #eef4fc; }
+
+.photo-roll {
+  display: flex;
+  position: relative;
+  gap: 18px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 5px;
+  scrollbar-width: none;
+  padding: 26px 5px 20px;
+}
+
+.photo-roll::-webkit-scrollbar { display: none; }
+
+.hiking-print {
+  position: relative;
+  flex: 0 0 clamp(205px, 29%, 255px);
+  scroll-snap-align: start;
+  perspective: 900px;
+  transform: rotate(-.8deg);
+}
+
+.hiking-print:nth-child(even) { transform: rotate(1deg); }
+.hiking-print:nth-child(3n) { transform: rotate(-.25deg); }
+
+.print-front, .print-back {
+  display: block;
+  backface-visibility: hidden;
+  padding: 11px 11px 0;
+  background: linear-gradient(#fbfbfac4, #fbfbfac4), url("/prints/paper.svg"), #fbfbfa;
+  border: 1px solid #e9e9e7;
+  box-shadow: 0 2px 3px #34425914, 0 5px 12px #34425910;
+  font: 400 clamp(21px, 2.8vw, 25px)/1.1 var(--handwriting);
+  color: theme('colors.title');
+}
+
+.print-front { transform: rotateY(0deg); }
+/* Keep the dark left edge outside the square photo window. */
+.print-front img[src$="/eagle-bluff.webp"] {
+  object-position: center 73%;
+  transform: scale(1.04);
+  clip-path: inset(1.93%);
+}
+.print-front > span { display: grid; place-items: center; min-height: 62px; }
+.print-back {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  font-size: clamp(27px, 3.6vw, 32px);
+  transform: rotateY(-180deg);
+}
+
+.hiking-print[aria-pressed=true] .print-front { transform: rotateY(180deg); }
+.hiking-print[aria-pressed=true] .print-back { transform: rotateY(0deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sticker-group, .interest-photo { transition: opacity .16s ease; }
+  .portrait img, .print-front, .print-back { transition: transform .45s ease; }
+  .sticker svg { transition: transform .3s ease; }
+  .portrait:not([aria-pressed=true]):hover .portrait-drawing { transform: rotateY(12deg); }
+  .sticker:hover svg { transform: rotateY(12deg) rotate(var(--tilt)); }
+  .photo-roll { scroll-behavior: smooth; }
+}
+
+@media (max-width: 767px) {
+  #mountains-title { font-size: clamp(23px, 6vw, 34px); }
+  .about-intro, .favourites { grid-template-columns: 1fr; gap: 26px; }
+  .portrait { grid-row: 1; width: 142px; height: 142px; justify-self: center; }
+  .sticker-set { grid-area: auto; width: min(100%, 226px); justify-self: center; }
+}

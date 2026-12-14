@@ -62,13 +62,13 @@ export const ProjectCard = ({
       compactOnMobile ? 'gap-2 sm:gap-3' : 'gap-3'
     } ${animate ? 'animate-fade-in-up' : ''}`}
     to={`/work/${project.id}`}
-    aria-label={`Open ${displayTitle}`}
+    aria-label={[displayTitle, supportingLine].filter(Boolean).join(' — ')}
   >
     <div className="relative overflow-hidden rounded-none">
       {/\.(mp4|webm)$/i.test(project.image) ? (
         <video
           className={`w-full object-cover transition-all duration-300 group-hover:opacity-85 ${
-            compactOnMobile ? 'aspect-[16/9] h-auto sm:aspect-auto sm:h-[240px]' : 'h-[240px]'
+            compactOnMobile ? 'aspect-[16/9] h-auto' : 'h-[240px]'
           }`}
           src={project.image}
           autoPlay
@@ -81,7 +81,7 @@ export const ProjectCard = ({
       ) : (
         <img
           className={`w-full object-cover transition-all duration-300 group-hover:opacity-85 ${
-            compactOnMobile ? 'aspect-[16/9] h-auto sm:aspect-auto sm:h-[240px]' : 'h-[240px]'
+            compactOnMobile ? 'aspect-[16/9] h-auto' : 'h-[240px]'
           }`}
           src={project.image}
           alt={displayTitle}
@@ -90,10 +90,10 @@ export const ProjectCard = ({
       )}
     </div>
     <div className={compactOnMobile ? 'pb-3 sm:px-1 sm:pb-4' : 'px-1 pb-4'}>
-      <div className="flex items-start justify-between transition-colors duration-300 group-hover:text-[#65638f]">
+      <div className="flex items-start justify-between transition-colors duration-300 group-hover:text-accent">
         <h3
-          className={`mb-[6px] mt-[2px] font-geist text-primary transition-colors duration-300 group-hover:text-[#65638f] ${
-            compactOnMobile ? 'text-[14px] leading-[1.4] sm:text-[18px] sm:leading-[1.6]' : 'text-[18px]'
+          className={`mb-[6px] mt-[2px] font-geist text-primary transition-colors duration-300 group-hover:text-accent ${
+            compactOnMobile ? 'text-[16px] leading-[1.4] sm:text-[18px] sm:leading-[1.6]' : 'text-[18px]'
           }`}
         >
           {displayTitle}
@@ -105,7 +105,7 @@ export const ProjectCard = ({
             projectMetadataSupportingStyle
               ? `inline-flex items-center font-body uppercase text-muted ${
                   compactOnMobile
-                    ? 'gap-1 text-[11px] leading-[1.4] tracking-[0.04em] sm:gap-2 sm:text-[12px] sm:leading-[1.6] sm:tracking-[0.08em]'
+                    ? 'gap-1 text-[12px] leading-[1.4] tracking-[0.04em] sm:gap-2 sm:text-[12px] sm:leading-[1.6] sm:tracking-[0.08em]'
                     : 'gap-2 text-[12px] tracking-[0.08em]'
                 }`
               : `${mutedClass} flex items-start gap-1.5 text-[13px]`

@@ -27,6 +27,7 @@ export type GalleryItem = {
 }
 
 export type AboutGalleryItem = {
+  name: string
   image: string
   caption: string
 }

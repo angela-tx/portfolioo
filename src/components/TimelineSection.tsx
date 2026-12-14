@@ -17,14 +17,14 @@ export const TimelineSection = ({
   title,
 }: TimelineSectionProps) => (
   <section className={`flex flex-col gap-5 ${className}`}>
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-1">
       <h2 className="font-display text-[26px] leading-[1.2] text-title sm:text-[30px] sm:leading-[1.6]">{title}</h2>
-      <div className="h-[1px] w-full bg-[#d8d6ea]" />
+      <div className="h-[1px] w-full bg-divider" />
     </div>
     <div className="relative flex flex-col">
       {showTimeline ? (
         <span
-          className={`absolute bottom-1 top-1 w-px bg-[#d8d6ea] ${
+          className={`absolute bottom-1 top-1 w-px bg-divider ${
             emphasizeMobileMarkers ? 'left-[9px] md:left-[7px]' : 'left-[7px]'
           }`}
           aria-hidden="true"
@@ -47,13 +47,13 @@ export const TimelineSection = ({
             style={{ animationDelay: `${150 + index * 40}ms` }}
           >
             <span
-              className={`absolute inset-y-1 right-0 rounded-[6px] bg-transparent transition-colors duration-150 md:group-hover:bg-[#f4f2fa] md:group-focus-within:bg-[#f4f2fa] ${showTimeline ? 'left-6' : 'left-0'}`}
+              className={`absolute inset-y-1 right-0 rounded-[6px] bg-transparent transition-colors duration-150 md:group-hover:bg-accent-soft md:group-focus-within:bg-accent-soft ${showTimeline ? 'left-6' : 'left-0'}`}
               aria-hidden="true"
             />
             {showTimeline ? (
               <div className="relative flex justify-center pt-[2px]">
                 <span
-                  className={`shrink-0 bg-white leading-none text-[#65638f] ${
+                  className={`shrink-0 bg-white leading-none text-accent ${
                     emphasizeMobileMarkers ? 'text-[20px] md:text-[16px]' : 'text-[16px]'
                   }`}
                   aria-hidden="true"
@@ -84,7 +84,7 @@ export const TimelineSection = ({
             >
               <span className="whitespace-nowrap text-left font-geist text-[12px] text-muted md:text-right">{item.dates}</span>
               {item.link ? (
-                <span className="text-[13px] text-[#65638f] transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+                <span className="text-[13px] text-accent transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
                   ↗
                 </span>
               ) : null}
@@ -92,7 +92,7 @@ export const TimelineSection = ({
           </article>
         )
         const linkClassName =
-          'block rounded-[6px] outline-none focus-visible:ring-2 focus-visible:ring-[#65638f] focus-visible:ring-offset-2'
+          'block rounded-[6px] outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2'
 
         if (item.link?.startsWith('/')) {
           return (

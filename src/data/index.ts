@@ -148,42 +148,13 @@ export const funGallery: GalleryItem[] = [
 
 ]
 
-export const aboutGallery: AboutGalleryItem[] = [
-    {
-        image: '/gallery-hike.webp',
-        caption: 'hiking in BC',
-    },
-    {
-        image: '/gallery-concert.webp',
-        caption: 'going to concerts',
-    },
-    {
-        image: '/gallery-cafe.webp',
-        caption: 'visiting cafés',
-    },
-
-    {
-        image: '/gallery-food.webp',
-        caption: 'discovering new restaurants',
-    },
-
-    {
-        image: '/gallery-nyc.webp',
-        caption: 'travelling',
-    },
-   
-    {
-        image: '/gallery-bungee.webp',
-        caption: 'bungee jumping in nanaimo (never again)',
-    },
-        {
-        image: '/gallery-pug.webp',
-        caption: 'competitive dance with my team <3',
-    },
-    {
-        image: '/gallery-spikeball.webp',
-        caption: 'playing spikeball',
-    },
+export const hikes: AboutGalleryItem[] = [
+    { name: 'st. mark’s summit', image: '/prints/st-marks-summit.webp', caption: 'the prettiest sunset hike!' },
+    { name: 'mount strachan', image: '/prints/strachan.webp', caption: 'mysterious max' },
+    { name: 'pump peak', image: '/prints/pump-peak.webp', caption: 'super pumped :D' },
+    { name: 'sea to summit', image: '/prints/stawamus.webp', caption: 'longest trail ever' },
+    { name: 'norvan falls', image: '/prints/norvan-falls.webp', caption: 'this is one of my favs' },
+    { name: 'eagle bluff', image: '/prints/eagle-bluff.webp', caption: 'perfect cool-down spot' },
 ]
 
 export const projectStories: ProjectStory[] = [
@@ -563,5 +534,5 @@ export const projectStories: ProjectStory[] = [
 
 export const navItems = [
     { to: '/about', label: 'about me' },
-    { to: '/work', label: 'projects' },
+    { to: '/work', label: 'work' },
 ]

@@ -297,7 +297,7 @@ export const StorySection = ({ story }: { story: ProjectStory }) => {
       </div>
 
       {story.gallery ? (
-        <div className="grid grid-cols-2 gap-3 md:gap-6">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:gap-6">
           {story.gallery.map((image) => (
             <figure
               key={image.src}
@@ -339,7 +339,7 @@ export const StorySection = ({ story }: { story: ProjectStory }) => {
             onClick={(event) => event.stopPropagation()}
           >
             <img
-              className="h-full w-full rounded-[10px] object-contain"
+              className="max-h-[90dvh] w-full rounded-[10px] object-contain"
               src={activeImage.src}
               alt={activeImage.alt}
             />

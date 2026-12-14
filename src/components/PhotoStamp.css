@@ -1,0 +1,41 @@
+.photo-stamp {
+  position: relative;
+  width: min(92%, 310px);
+  aspect-ratio: 1.42;
+  justify-self: center;
+  filter: drop-shadow(0 1px 1px #203c5a38) drop-shadow(0 4px 7px #203c5a14);
+}
+
+.stamp-paper {
+  --edge: transparent 2.4px, black 3px;
+  position: absolute;
+  inset: 0;
+  padding: 13px;
+  background: #f9fbff url('/prints/paper.svg');
+  mask:
+    radial-gradient(circle at top, var(--edge)) top / 12px 100% round,
+    radial-gradient(circle at bottom, var(--edge)) bottom / 12px 100% round,
+    radial-gradient(circle at left, var(--edge)) left / 100% 12px round,
+    radial-gradient(circle at right, var(--edge)) right / 100% 12px round;
+  mask-composite: intersect;
+}
+
+.stamp-window {
+  position: relative;
+  height: 100%;
+  outline: 1px solid #7891ad;
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .photo-stamp {
+    justify-self: end;
+    align-self: stretch;
+    margin: clamp(10px, 1vw, 14px) 5% 4px 0;
+    width: 88%;
+    aspect-ratio: auto;
+  }
+
+  /* The photo aligns with the text, with the paper outside that area. */
+  .stamp-paper { inset-block: -13px; }
+}

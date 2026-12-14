@@ -1,49 +1,70 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { featuredProjects, experiences, funGallery, leadership } from '../data'
+import { featuredProjects, experiences, leadership } from '../data'
 import { projectCardContent } from '../data/projectCardContent'
 import { ProjectCard } from '../components/ProjectCard'
 import { ContactSection } from '../components/ContactSection'
+import { PhotoStamp, type Preview } from '../components/PhotoStamp'
 import { HomeCursorTrail } from '../components/HomeCursorTrail'
 import { TimelineSection } from '../components/TimelineSection'
 
-export const HomePage = () => (
-  <div className="flex flex-col gap-10 md:gap-12">
-    <HomeCursorTrail />
-    <section className="grid gap-5 pt-2">
-      <div className="grid w-full items-start gap-5 md:grid-cols-[minmax(0,1fr)_202px] md:gap-7 lg:grid-cols-[minmax(0,1fr)_220px]">
-        <div>
+const Introduction = () => {
+  const [preview, setPreview] = useState<Preview | null>(null)
+
+  const photoLink = (name: Preview) => (
+    <button
+      type="button"
+      className="whitespace-nowrap text-link underline decoration-skyward underline-offset-4 hover:decoration-current"
+      aria-label={`${name} — preview photo`}
+      aria-controls="intro-photos"
+      aria-pressed={preview === name}
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse') setPreview(name)
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === 'mouse') setPreview(null)
+      }}
+      onFocus={(event) => {
+        if (event.currentTarget.matches(':focus-visible')) setPreview(name)
+      }}
+      onBlur={() => setPreview((current) => current === name ? null : current)}
+      onClick={() => setPreview((current) => current === name ? null : name)}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') setPreview(null)
+      }}
+    >
+      {name}
+    </button>
+  )
+
+  return (
+    <section className="grid gap-5">
+      <div className="grid w-full items-start gap-5 md:grid-cols-[minmax(0,1fr)_40%] md:gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:gap-[26px]">
+        <div className="page-intro">
           <h1
-            className="mt-1 text-[clamp(44px,14vw,52px)] text-title leading-[1.05] animate-fade-in-up sm:text-[clamp(64px,8vw,96px)]"
+            className="text-[clamp(46px,14vw,60px)] text-headline leading-[1.05] animate-fade-in-up sm:text-[clamp(64px,8vw,96px)]"
             style={{ animationDelay: '40ms' }}
           >
-            Angela Huang
+            hi, i&apos;m angela!
           </h1>
-          <div className="mt-5 flex flex-col gap-4 text-[14px] font-geist tracking-[-0.02em] leading-[1.6] sm:text-[17px]">
-            <p className="text-primary animate-fade-in-up" style={{ animationDelay: '120ms' }}>
-              I’m a storyteller who loves turning ideas into experiences people enjoy.{' '}
-              <span className="md:block">Outside of work, you can find me on a mountain or in the dance studio ٩(ᵔᴗᵔ )و</span>
-            </p>
-            <p className="text-primary animate-fade-in-up" style={{ animationDelay: '160ms' }}>
-              📖 Marketing + Business Technology Management @ UBC
+          <div className="flex flex-col gap-4 text-[16px] font-geist tracking-[-0.02em] leading-[1.6] sm:text-[17px]">
+            <p className="text-ink text-balance animate-fade-in-up" style={{ animationDelay: '120ms' }}>
+              I’m a storyteller who likes turning ideas into experiences and products people enjoy.
+              Outside of work, you can find me on a {photoLink('mountain')} or in the{' '}
+              <span className="whitespace-nowrap">{photoLink('dance studio')} ٩(ᵔᴗᵔ )و</span>
             </p>
           </div>
         </div>
-        <div
-          className="order-first mt-1 w-fit justify-self-start rotate-[2deg] animate-fade-in-up md:order-none md:justify-self-end"
-          style={{ animationDelay: '80ms' }}
-        >
-          <img
-            className="h-[202px] w-[152px] object-cover object-center md:h-[248px] md:w-[188px] lg:h-[274px] lg:w-[208px]"
-            src="/angela-pic.JPG"
-            alt="Angela Huang"
-            width="750"
-            height="1000"
-            draggable={false}
-            onContextMenu={(event) => event.preventDefault()}
-          />
-        </div>
+        <PhotoStamp preview={preview} />
       </div>
     </section>
+  )
+}
+
+export const HomePage = () => (
+  <div className="page-sections">
+    <HomeCursorTrail />
+    <Introduction />
 
     <TimelineSection items={experiences} showTimeline={false} title="experience" />
 
@@ -57,9 +78,9 @@ export const HomePage = () => (
             view all
           </Link>
         </div>
-        <div className="home-divider-blue relative h-[1px] w-full flex-none overflow-hidden" />
+        <div className="bg-divider relative h-[1px] w-full flex-none overflow-hidden" />
       </div>
-      <div className="grid w-full grid-cols-2 gap-3 sm:gap-5">
+      <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2">
         {featuredProjects.slice(0, 2).map((project) => {
           const cardContent = projectCardContent[project.id]
 
@@ -82,72 +103,8 @@ export const HomePage = () => (
 
     <TimelineSection emphasizeMobileMarkers items={leadership} title="leadership" />
 
-    <section className="flex flex-col gap-2">
-      <div className="flex flex-col gap-1">
-        <div className="flex flex-wrap items-center gap-3">
-          <div>
-            <h2 className="text-[26px] leading-[1.2] sm:text-[30px] sm:leading-[1.6]">more fun stuff I've been a part of:</h2>
-          </div>
-        </div>
-        <div className="home-divider-lavender relative h-[1px] w-full flex-none overflow-hidden" />
-      </div>
-      <div className="group relative flex overflow-hidden pb-6 pt-4 sm:pb-10 sm:pt-6" style={{ containerType: 'inline-size' }}>
-        {[0, 1].map((copyIdx) => (
-          <div
-            key={copyIdx}
-            className="flex shrink-0 animate-marquee gap-4 pl-4 sm:gap-8 sm:pl-8"
-            aria-hidden={copyIdx === 1}
-          >
-            {funGallery.map((item, index) => {
-              const rotationClass = index % 2 === 0 ? '-rotate-[2deg] hover:rotate-0' : 'rotate-[2deg] hover:rotate-0'
-
-              const content = (
-                <div className={`flex h-full flex-col bg-white p-[10px] pb-[14px] shadow-xl transition-transform duration-300 ease-out hover:scale-[1.03] hover:z-20 ${rotationClass}`}>
-                  <img className="aspect-square w-full object-cover" src={item.image} alt={item.title} loading="lazy" />
-                  <div className="mt-2 flex flex-grow items-center justify-center text-center">
-                    <p className="font-body text-[13px] font-medium text-primary sm:text-[14px]">{item.title}</p>
-                  </div>
-                </div>
-              )
-
-              const isInternal = item.link?.startsWith('/')
-              if (isInternal) {
-                return (
-                  <Link
-                    key={item.title}
-                    className="relative z-0 block w-[calc((100cqi-32px)/2)] shrink-0 hover:z-20 sm:w-[calc((100cqi-64px)/3)]"
-                    to={item.link!}
-                  >
-                    {content}
-                  </Link>
-                )
-              } else if (item.link) {
-                return (
-                  <a
-                    key={item.title}
-                    className="relative z-0 block w-[calc((100cqi-32px)/2)] shrink-0 hover:z-20 sm:w-[calc((100cqi-64px)/3)]"
-                    href={item.link}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {content}
-                  </a>
-                )
-              } else {
-                return (
-                  <div key={item.title} className="relative z-0 block w-[calc((100cqi-32px)/2)] shrink-0 hover:z-20 sm:w-[calc((100cqi-64px)/3)]">
-                    {content}
-                  </div>
-                )
-              }
-            })}
-          </div>
-        ))}
-      </div>
-    </section>
-
     <div>
-      <ContactSection compactOnMobile />
+      <ContactSection />
     </div>
   </div>
 )

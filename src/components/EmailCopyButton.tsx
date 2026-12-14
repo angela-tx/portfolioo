@@ -36,8 +36,8 @@ export const EmailCopyButton = () => {
 
   return (
     <button
-      className={`inline-flex h-[33px] items-center overflow-hidden rounded-[6px] border-0 bg-transparent px-2 text-primary transition-[max-width,color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#65638f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d8d6ea] [&_svg]:shrink-0 ${
-        emailCopied ? 'max-w-[64px] bg-[#f4f2fa] text-primary md:max-w-[340px]' : 'max-w-[33px]'
+      className={`inline-flex h-[33px] items-center overflow-hidden rounded-[6px] border-0 px-2 font-body tracking-[-0.02em] text-ink transition-[max-width,color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [&_svg]:shrink-0 ${
+        emailCopied ? 'max-w-[64px] max-[360px]:max-w-[54px] max-[360px]:px-1 bg-accent-soft md:max-w-[380px]' : 'max-w-[33px] hover:text-accent'
       }`}
       type="button"
       aria-label={emailCopied ? 'Email copied' : 'Copy email address'}
@@ -48,14 +48,16 @@ export const EmailCopyButton = () => {
         <IconMail />
       </span>
       <span
-        className={`pointer-events-none whitespace-nowrap font-body text-[12px] font-medium tracking-[0.01em] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:pl-2 md:text-[13px] ${
+        className={`pointer-events-none whitespace-nowrap text-[13px] font-normal transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:pl-2 md:text-[14px] ${
           emailCopied
             ? 'translate-x-0 opacity-100'
             : 'translate-x-1 opacity-0'
         }`}
       >
         <span className="md:hidden">copied!</span>
-        <span className="hidden md:inline">copied to clipboard: {emailAddress}</span>
+        <span className="hidden md:inline">
+          <span className="text-secondary">copied to clipboard:</span> {emailAddress}
+        </span>
       </span>
     </button>
   )

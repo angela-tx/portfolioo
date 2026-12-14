@@ -1,0 +1,33 @@
+.stardust {
+  position: fixed;
+  z-index: 30;
+  pointer-events: none;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  animation: stardust-fade 800ms ease-out both;
+}
+
+.stardust-star { mask: url('/marks/four-2.svg') center / contain no-repeat; }
+.stardust-glint { mask: url('/marks/glint.svg') center / contain no-repeat; }
+.stardust-spark {
+  clip-path: polygon(50% 0, 63% 38%, 100% 50%, 63% 62%, 50% 100%, 37% 62%, 0 50%, 37% 38%);
+  scale: .75;
+}
+
+.stardust-moon {
+  border-radius: 50%;
+  mask: radial-gradient(circle at 72% 30%, transparent 44%, black 49%);
+}
+
+.stardust-dust {
+  mask:
+    radial-gradient(circle at 15% 75%, black 8%, transparent 13%),
+    radial-gradient(circle at 85% 50%, black 12%, transparent 17%),
+    radial-gradient(circle at 40% 12%, black 6%, transparent 11%);
+}
+
+@keyframes stardust-fade {
+  from { opacity: 0; transform: scale(.65); }
+  15% { opacity: .95; transform: scale(1); }
+  to { opacity: 0; transform: translate(var(--drift), 15px) rotate(25deg) scale(.15); }
+}

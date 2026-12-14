@@ -6,6 +6,12 @@ module.exports = {
       colors: {
         primary: '#000000',
         title: '#23395d',
+        headline: '#173f72',
+        ink: '#203c5a',
+        link: '#34597f',
+        skyward: '#607ea5',
+        secondary: '#475975',
+        divider: '#d8d6ea',
         muted: '#5d5f75',
         accent: '#65638f',
         'accent-soft': '#f4f2fa',
