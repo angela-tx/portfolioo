@@ -1,8 +1,8 @@
 .photo-stamp {
   position: relative;
-  width: min(92%, 310px);
+  width: min(62%, 210px);
   aspect-ratio: 1.42;
-  justify-self: center;
+  justify-self: start;
   filter: drop-shadow(0 1px 1px #203c5a38) drop-shadow(0 4px 7px #203c5a14);
 }
 
@@ -25,6 +25,11 @@
   height: 100%;
   outline: 1px solid #7891ad;
   outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .photo-stamp { grid-row: 1; }
+  .stamp-paper { padding: 10px; }
 }
 
 @media (min-width: 768px) {

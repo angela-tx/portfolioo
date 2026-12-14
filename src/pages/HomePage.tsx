@@ -71,13 +71,13 @@ export const HomePage = () => (
           <div>
             <h2 className="text-[26px] leading-[1.2] sm:text-[30px] sm:leading-[1.6]">featured projects</h2>
           </div>
-          <Link className="font-body text-[14px] text-primary underline-offset-4 hover:text-accent sm:text-[16px]" to="/work">
+          <Link className="inline-flex min-h-11 items-center font-body text-[14px] text-primary underline-offset-4 hover:text-accent sm:text-[16px]" to="/work">
             view all
           </Link>
         </div>
         <div className="bg-divider relative h-[1px] w-full flex-none overflow-hidden" />
       </div>
-      <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="project-grid">
         {featuredProjects.slice(0, 2).map((project) => {
           const cardContent = projectCardContent[project.id]
 

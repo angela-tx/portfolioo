@@ -178,6 +178,8 @@
 @media (max-width: 767px) {
   #mountains-title { font-size: clamp(23px, 6vw, 34px); }
   .about-intro, .favourites { grid-template-columns: 1fr; gap: 26px; }
-  .portrait { grid-row: 1; width: 142px; height: 142px; justify-self: center; }
+  .portrait { grid-row: 1; width: 142px; height: 142px; justify-self: start; }
+  .portrait .portrait-drawing { left: 25%; }
+  .portrait .portrait-photo { margin-left: 0; }
   .sticker-set { grid-area: auto; width: min(100%, 226px); justify-self: center; }
 }

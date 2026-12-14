@@ -93,7 +93,7 @@ export const ProjectCard = ({
       <div className="flex items-start justify-between transition-colors duration-300 group-hover:text-accent">
         <h3
           className={`mb-[6px] mt-[2px] font-geist text-primary transition-colors duration-300 group-hover:text-accent ${
-            compactOnMobile ? 'text-[16px] leading-[1.4] sm:text-[18px] sm:leading-[1.6]' : 'text-[18px]'
+            compactOnMobile ? 'text-[15px] leading-[1.4] sm:text-[18px] sm:leading-[1.6]' : 'text-[18px]'
           }`}
         >
           {displayTitle}

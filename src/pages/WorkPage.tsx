@@ -24,7 +24,7 @@ export const WorkPage = () => {
       </section>
       <section className="min-w-0">
         <h2 className="sr-only">Projects</h2>
-        <div className="grid min-w-0 w-full grid-cols-1 gap-5 animate-fade-in-up sm:grid-cols-2">
+        <div className="project-grid animate-fade-in-up">
           {allProjects.map((project) => {
             const cardContent = projectCardContent[project.id]
 
