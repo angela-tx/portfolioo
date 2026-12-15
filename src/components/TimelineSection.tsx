@@ -41,7 +41,9 @@ export const TimelineSection = ({
                 {item.logo ? (
                   <img className="experience-logo mx-auto size-6 object-contain" src={item.logo} alt="" />
                 ) : (
-                  <span className="mx-auto text-[20px] leading-none text-accent md:text-body">✦</span>
+                  <svg className="mx-auto size-6 fill-current text-accent md:size-4" viewBox="0 0 24 24">
+                    <path d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0Z" />
+                  </svg>
                 )}
               </div>
               <span className="relative min-w-0 pl-2 text-body text-primary">{company || 'Independent'}</span>
@@ -75,7 +77,7 @@ export const TimelineSection = ({
               {roleContext && (
                 <button
                   type="button"
-                  className="role-toggle absolute -left-1 top-0.5 size-11"
+                  className="role-toggle absolute -left-[5px] top-0.5 size-11"
                   aria-expanded={expandedRole}
                   aria-label={`Previous roles at ${company}`}
                   onClick={() => setExpanded(expandedRole ? null : item.role)}

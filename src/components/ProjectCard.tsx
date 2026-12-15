@@ -13,7 +13,7 @@ export function ProjectCard({ project }: { project: FeaturedProject }) {
         <img className="aspect-video w-full object-cover transition-opacity duration-200 group-hover:opacity-[.92] group-focus-visible:opacity-[.92]"
           src={project.image} alt="" loading="lazy" />
       </div>
-      <h3 className="sm:mt-[2px] sm:px-1 font-body text-body font-normal leading-[1.4] text-primary sm:leading-[1.6]">
+      <h3 className="sm:mt-[2px] sm:px-1 font-body text-caption sm:text-body font-normal leading-[1.4] text-primary sm:leading-[1.6]">
         <span className="project-name mr-1.5">{card?.name ?? project.title}</span>{' '}
         {card && <span className="text-muted">{card.summary}</span>}
       </h3>

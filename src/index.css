@@ -183,19 +183,6 @@
   .previous-role { display: inline; visibility: hidden; }
 }
 
-.role-toggle::after {
-  content: '';
-  position: absolute;
-  top: 18px;
-  right: 2px;
-  width: 6px;
-  height: 6px;
-  border: solid theme('colors.muted');
-  border-width: 0 1px 1px 0;
-  transform: rotate(45deg);
-}
-.role-toggle[aria-expanded=true]::after { transform: rotate(225deg); }
-
 @media (hover: none), (pointer: coarse) {
   .previous-role[data-expanded=true] { display: inline; visibility: visible; }
 }

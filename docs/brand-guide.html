@@ -37,7 +37,7 @@ td:last-child,th:last-child{padding-right:0}code{font: .88em/1.35 ui-monospace,m
 .specimen{font:400 60px/1 var(--display);color:var(--title)}.specimen em{font-size:32px;font-style:normal}
 .hand{font:30px/1 'Reenie Beanie',cursive}
 .callout{border-left:2px solid var(--line);padding-left:20px;margin:22px 0}
-.case{display:grid;grid-template-columns:minmax(16rem,1fr) 2fr;gap:40px;margin:28px 0;color:#000}
+.case{display:grid;grid-template-columns:minmax(16rem,1fr) 2fr;gap:40px;margin:28px 0;color:#141E30}
 .case h3{font-size:36px;margin:0 0 12px;line-height:1.25}
 .points{padding:0;list-style:none;font-size:15px;display:grid;gap:8px;margin:16px 0 0}
 .points li{display:flex;gap:10px}.points svg{flex:none;width:14px;height:24px;fill:currentColor}
@@ -70,11 +70,11 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 </section>
 <section id="colour"><p class="kicker">02 &nbsp; / &nbsp; Palette</p>
 <h2>ink, paper &amp; accents</h2>
-<p>White is the canvas. Navy headings and black reading text create hierarchy. Keep a distinct colour for links. Reserve pink for small moments on Home.</p>
+<p>White is the canvas. Navy headings and dark ink navy reading text create hierarchy. Keep a distinct colour for links. Reserve pink for small moments on Home.</p>
 <div class="palette">
 <div class="swatch"><i style="--paint:#23395d"></i><b>title</b> · <code>#23395D</code><span>All serif headings and case stats</span><span>11.57:1 on white</span></div>
 <div class="swatch"><i style="--paint:#203c5a"></i><b>ink</b> · <code>#203C5A</code><span>Intro copy, navigation and wing</span><span>11.32:1 on white</span></div>
-<div class="swatch"><i style="--paint:#000000"></i><b>primary</b> · <code>#000000</code><span>Body copy and star bullets</span><span>21.00:1 on white</span></div>
+<div class="swatch"><i style="--paint:#141E30"></i><b>primary</b> · <code>#141E30</code><span>Body copy and star bullets</span><span>16.69:1 on white</span></div>
 <div class="swatch"><i style="--paint:#475975"></i><b>secondary</b> · <code>#475975</code><span>Contact copy and feedback</span><span>7.11:1 on white</span></div>
 <div class="swatch"><i style="--paint:#5d5f75"></i><b>muted</b> · <code>#5D5F75</code><span>Dates, captions and prior roles</span><span>6.25:1 on white</span></div>
 <div class="swatch"><i style="--paint:#34597f"></i><b>link</b> · <code>#34597F</code><span>Preview words and case links</span><span>7.29:1 on white</span></div>
@@ -108,7 +108,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <tr><td>Long case H1</td><td>32 → 52px</td><td>Hootsuite and MA Portal, 1.1, balanced wraps. Use <code>clamp(32px, 6.5vw, 52px)</code>.</td></tr>
 <tr><td>Case H2 &amp; tl;dr</td><td>32 → 36px</td><td>Serif, title, 1.25, 12px before body</td></tr>
 <tr><td>Metric &amp; unit</td><td>52 → 60px / 32px</td><td>Serif, title, 1.0. Units stay 32px. Stacked units have 4px above.</td></tr>
-<tr><td>Case body</td><td>16px both</td><td>Geist, black, 1.6. Quotes use italic ink with a 2px divider and 20px inset.</td></tr>
+<tr><td>Case body</td><td>16px both</td><td>Geist, dark ink navy, 1.6. Quotes use italic ink with a 2px divider and 20px inset.</td></tr>
 <tr><td>Metadata &amp; captions</td><td>15px / 14px</td><td>Geist, muted or blue link. Caption line height 20px, no final period.</td></tr>
 <tr><td>Timeline</td><td>16px names and roles</td><td>From 768px use a shared 220px organisation column, flexible role column and right-aligned 14px dates. Stack on phones. Reveal previous roles beside the current role at 14px on hover or keyboard focus. On touch, tap the star to toggle.</td></tr>
 <tr><td>Photo notes</td><td>21–25px front / 27–32px back</td><td>Reenie Beanie, 1.1. Photo diary uses container-relative sizing.</td></tr>
@@ -122,7 +122,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <tr><td>Caption</td><td>14px</td><td>Timeline dates, prior roles, image captions and footer</td></tr>
 <tr><td>Small</td><td>13px</td><td>Narrow phone navigation and copy feedback</td></tr>
 </tbody></table>
-<p class="note">Default tracking is −0.02em. Navigation uses 15px, dropping to 13px through 360px. Use Geist Regular in black for company and club names and muted grey for roles. Preserve proper names and acronyms. The site loads Geist, Instrument Serif and Reenie Beanie. The sans stack falls back to the system font.</p>
+<p class="note">Default tracking is −0.02em. Navigation uses 15px, dropping to 13px through 360px. Use Geist Regular in dark ink navy for company and club names and muted grey for roles. Preserve proper names and acronyms. The site loads Geist, Instrument Serif and Reenie Beanie. The sans stack falls back to the system font.</p>
 </section>
 <section id="layout"><p class="kicker">04 &nbsp; / &nbsp; Layout</p>
 <h2>one column, shared edges</h2>
@@ -140,7 +140,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <h3>repeated components</h3>
 <div class="grid"><div><strong>Experience &amp; Community</strong><p>Use a 1px lavender rule below each heading and 48px minimum rows on desktop. Keep the logos and stars without a vertical line or slashes. The desktop highlight starts 40px into the row, leaving the logo or star clear. Keep 14px on either side of the highlighted content and a 6px radius. Preserve text positions on hover.</p></div>
 <div><strong>Featured projects &amp; Work</strong><p>Use lowercase 15px text filters on Work. Mark the selected filter with a thin purple underline. Keep awards inside case studies. Keep two columns. On hover or keyboard focus, show a 1px skyward underline beneath the project name instantly and fade the cover to 92% opacity over 200ms. Keep text colours unchanged. Respect reduced motion. Below 640px use a 16px gutter, 36px row gap, 3:2 media and an 8px gap before the title. At 640px and up use 20px gaps and 16:9 media. Thumbnail corners are square.</p></div>
-<div><strong>Card typography</strong><p>Use 16px Geist Regular on Home and Work at every width. Place the black name and muted description inline with a small gap and allow natural wrapping.</p></div>
+<div><strong>Card typography</strong><p>Use Geist Regular on Home and Work at 14px below 640px and 16px at larger widths. Place the dark ink navy name and muted description inline with a small gap and allow natural wrapping.</p></div>
 <div><strong>Contact &amp; footer</strong><p>Link LinkedIn and let “inbox” copy the email address. Show the contact card with coffee on About only, with 16px padding on phones and 32px on larger screens. All other pages go straight to the footer. Keep the footer divider and left-aligned 14px greeting. Clicking the current page’s navigation link scrolls to the top without resetting filters.</p></div></div>
 </section>
 <section id="cases"><p class="kicker">05 &nbsp; / &nbsp; Case studies</p>
