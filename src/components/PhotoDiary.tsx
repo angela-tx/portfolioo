@@ -44,6 +44,7 @@ export function PhotoDiary() {
         className="diary-preview"
         ref={dialog}
         aria-label={selected?.caption}
+        onClose={() => setSelected(null)}
         onClick={event => {
           if (event.target === event.currentTarget) dialog.current?.close()
         }}

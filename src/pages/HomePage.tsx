@@ -52,8 +52,8 @@ const Introduction = () => {
           >
             hi, i&apos;m angela!
           </h1>
-          <p className="text-balance animate-fade-in-up" style={{ animationDelay: '120ms' }}>
-            I’m a storyteller who likes turning <IdeaArrow /><br />
+          <p className="md:text-balance animate-fade-in-up" style={{ animationDelay: '120ms' }}>
+            I’m a storyteller who likes turning <IdeaArrow />{' '}<br className="hidden md:block" />
             and products people connect with.
             Outside of work, you can find me on a {previewText('mountain')} or in the{' '}
             <span className="whitespace-nowrap">{previewText('dance studio')} ٩(ᵔᴗᵔ )و</span>
