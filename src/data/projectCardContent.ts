@@ -15,7 +15,7 @@ export const projectCardContent: Record<string, { title: string; accolade?: stri
     icon: 'folder',
   },
   'marketing-association-membership-portal': {
-    title: 'MA Portal: building an event registration hub for 400+ club members',
+    title: 'MA Portal: building an event registration hub for 500+ active members',
     accolade: 'Top Club - Sauder CUS 2026',
   },
   encore: {

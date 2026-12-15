@@ -1,5 +1,4 @@
 import { allProjects } from '../data'
-import { projectCardContent } from '../data/projectCardContent'
 import { ProjectCard } from '../components/ProjectCard'
 import { ContactSection } from '../components/ContactSection'
 import { HomeCursorTrail } from '../components/HomeCursorTrail'
@@ -16,7 +15,7 @@ export const WorkPage = () => {
           project portfolio
         </h1>
         <p
-          className="max-w-[720px] text-balance font-body text-[16px] leading-[1.6] text-ink animate-fade-in-up sm:text-[17px]"
+          className="max-w-[720px] text-balance animate-fade-in-up"
           style={{ animationDelay: '80ms' }}
         >
           Thanks for being here and building with me ^_^
@@ -25,24 +24,9 @@ export const WorkPage = () => {
       <section className="min-w-0">
         <h2 className="sr-only">Projects</h2>
         <div className="project-grid animate-fade-in-up">
-          {allProjects.map((project) => {
-            const cardContent = projectCardContent[project.id]
-
-            return (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                animate={false}
-                compactOnMobile
-                displayTitle={cardContent.title}
-                supportingLine={cardContent.accolade}
-                supportingIcon={cardContent.icon}
-                projectMetadataSupportingStyle
-                showCategory={false}
-                showDescription={false}
-              />
-            )
-          })}
+          {allProjects.map(project => (
+            <ProjectCard key={project.id} project={project} animate={false} />
+          ))}
         </div>
       </section>
 

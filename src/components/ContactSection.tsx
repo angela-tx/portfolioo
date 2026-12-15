@@ -8,10 +8,10 @@ export const ContactSection = ({ showCoffee = false }: ContactSectionProps) => (
   <section className="flex flex-col gap-6" id="contact">
     <div className="bg-[#f7fafc] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.82),0_14px_34px_rgba(72,96,120,0.1)] backdrop-blur-[16px] supports-[backdrop-filter:blur(1px)]:bg-white/[0.55] sm:p-8">
       <div className={`flex flex-col gap-1.5 ${showCoffee ? 'relative pr-[72px] sm:pr-28' : ''}`}>
-        <h2 className="text-[26px] leading-[1.15] text-title sm:text-[30px]">
+        <h2>
           Let&apos;s connect!
         </h2>
-        <p className="font-body text-[14px] leading-[1.6] text-secondary sm:text-[15px]">
+        <p className="font-body text-caption leading-[1.6] text-secondary sm:text-supporting">
           My inbox and LinkedIn DMs are always open, let&apos;s grab coffee sometime (๑ᵔ⤙ᵔ๑)
         </p>
         {showCoffee && (

@@ -1,13 +1,23 @@
 @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Reenie+Beanie&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --sakura-rgb: 248 162 193;
+    --hover-text: theme('colors.accent');
+    --hover-surface: theme('colors.accent-soft');
+  }
+
+  [data-page="home"] {
+    --hover-surface: #f8f3f8;
+  }
+
   body {
-    @apply m-0 min-h-screen bg-white font-body text-primary leading-[1.6] tracking-[-0.02em] antialiased;
+    @apply m-0 min-h-screen bg-white font-body text-body text-primary leading-[1.6] tracking-[-0.02em] antialiased;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -28,7 +38,7 @@
   }
 
   a:hover {
-    color: #65638f;
+    color: var(--hover-text);
   }
 
   * {
@@ -37,6 +47,38 @@
 }
 
 @layer components {
+  .meta-label {
+    @apply font-body text-label font-medium uppercase tracking-[0.08em] text-muted;
+  }
+
+  .inline-link {
+    @apply text-link underline decoration-skyward underline-offset-4 hover:text-link hover:decoration-current;
+  }
+
+  .case-study {
+    @apply flex flex-col gap-12 text-body leading-[1.6] md:gap-16;
+  }
+
+  .case-heading {
+    @apply mb-3 text-[32px] leading-tight sm:text-[36px];
+  }
+
+  .case-study section > :is(p, ul, ol, blockquote) + :is(p, ul, ol) {
+    @apply mt-4;
+  }
+
+  .case-study section > p + figure {
+    @apply mt-6;
+  }
+
+  .page-sections h2 {
+    @apply text-[26px] leading-[1.2] sm:text-[30px];
+  }
+
+  .page-sections .ruled-heading {
+    @apply flex flex-col gap-1 sm:gap-4;
+  }
+
   .project-grid {
     @apply grid w-full min-w-0 grid-cols-2 gap-x-4 gap-y-5 sm:gap-x-5;
     overflow-wrap: anywhere;
@@ -60,20 +102,17 @@
     .project-grid .project-summary {
       display: block;
       margin-top: 3px;
-      font-size: 0.875rem;
+      @apply text-caption;
       color: #414857;
     }
   }
 
   .page-intro {
-    @apply flex flex-col gap-5 md:gap-7;
+    @apply flex flex-col gap-8 text-body leading-[1.6] text-ink sm:text-lead md:gap-12;
   }
 
-  .page-sections .page-intro {
-    @apply gap-8 md:gap-12;
-  }
-
-  .page-sections .page-intro h1 {
+  .page-intro p { color: inherit; }
+  .page-intro h1 {
     @apply text-headline leading-[1.05];
     font-size: clamp(46px, 7vw, 76px);
   }
@@ -84,7 +123,7 @@
 }
 
 ::selection {
-  background: #d8d6ea;
+  background: theme('colors.divider');
 }
 
 .site-container {
@@ -98,12 +137,58 @@
   }
 }
 
-.home-divider-blue {
-  background: #d8d6ea;
+.wing-link::before {
+  content: '';
+  width: 39px;
+  height: 39px;
+  background: theme('colors.ink');
+  mask: url('/marks/wing-it.svg') center / contain no-repeat;
+  transition: background-color 180ms ease;
 }
 
-.home-divider-lavender {
-  background: #d8d6ea;
+.wing-link:is(:hover, :focus-visible)::before {
+  background: var(--hover-text);
+}
+
+.wing-link path {
+  fill: none;
+  stroke: rgb(var(--sakura-rgb));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wing-link:is(:hover, :focus-visible) path {
+    animation: wing-sparkle 650ms ease-out;
+  }
+
+  .wing-link:is(:hover, :focus-visible) path + path {
+    animation-delay: 120ms;
+  }
+}
+
+@keyframes wing-sparkle {
+  0% { opacity: 0; transform: scale(.65); }
+  40%, 58% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.14); }
+}
+
+.sakura-highlight {
+  position: relative;
+  isolation: isolate;
+}
+
+.sakura-highlight::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto -0.1em 0.06em;
+  height: 0.48em;
+  background: rgb(var(--sakura-rgb) / 45%);
+  clip-path: polygon(1% 18%, 38% 8%, 67% 11%, 100% 0, 98% 84%, 63% 92%, 30% 88%, 0 100%);
 }
 
 .animate-page {
@@ -123,98 +208,21 @@
   }
 }
 
-.film-strip {
-  --hole: clamp(6px, 1.25vw, 12px);
-  position: relative;
-  padding: calc(var(--hole) * 1.85) var(--hole);
-  background: #d7e6f6;
-  border: 1px solid #cad6e3;
-  border-radius: 4px;
-  box-shadow: inset 0 0 0 2px #edf3f8;
-}
-
-.film-strip::before,
-.film-strip::after {
-  content: '';
-  position: absolute;
-  inset-inline: var(--hole);
-  height: calc(var(--hole) * .75);
-  background: linear-gradient(to right, white 60%, transparent 60%) repeat-x;
-  background-size: calc(var(--hole) * 1.67) 100%;
-  background-repeat: round no-repeat;
-}
-
-.film-strip::before {
-  top: calc(var(--hole) * .5);
-}
-
-.film-strip::after {
-  bottom: calc(var(--hole) * .5);
-}
-
-.film-frame {
-  position: relative;
-}
-
-.film-frame:focus-visible {
-  outline: 2px solid #173f72;
-  outline-offset: 2px;
-}
-
-.film-frame figcaption {
-  position: absolute;
-  top: calc(100% + var(--hole) * 1.85 + 0.625rem);
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  color: #34597f;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  opacity: 0;
-  pointer-events: none;
-}
-
-@media (min-width: 640px) {
-  .film-frame:first-child figcaption {
-    left: 0;
-    transform: none;
-  }
-
-  .film-frame:last-child figcaption {
-    left: auto;
-    right: 0;
-    transform: none;
-  }
-}
-
-@media (max-width: 639px) {
-  .film-frame {
-    position: static;
-  }
-
-  .film-frame figcaption {
-    top: calc(100% + 0.5rem);
-  }
-}
-
-.film-frame:hover figcaption,
-.film-strip:not(:has(.film-frame:hover)) .film-frame:focus figcaption {
-  opacity: 1;
-  @media (prefers-reduced-motion: no-preference) {
-    transition: opacity 160ms ease;
-  }
-}
-
 html {
   scroll-padding-top: 80px;
 }
 
 :where(a, button, [tabindex]):focus-visible {
-  outline: 2px solid #65638f;
+  outline: 2px solid theme('colors.accent');
   outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
   .animate-page, .animate-fade-in-up {
     animation: none;
   }

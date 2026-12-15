@@ -1,12 +1,20 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { featuredProjects, experiences, leadership } from '../data'
-import { projectCardContent } from '../data/projectCardContent'
 import { ProjectCard } from '../components/ProjectCard'
 import { ContactSection } from '../components/ContactSection'
 import { PhotoStamp, type Preview } from '../components/PhotoStamp'
 import { HomeCursorTrail } from '../components/HomeCursorTrail'
 import { TimelineSection } from '../components/TimelineSection'
+
+const IdeaArrow = () => (
+  <span className="sakura-highlight whitespace-nowrap">
+    ideas
+    <span className="sr-only"> into </span>
+    <span aria-hidden="true" className="mx-1">→</span>
+    experiences
+  </span>
+)
 
 const Introduction = () => {
   const [preview, setPreview] = useState<Preview | null>(null)
@@ -14,7 +22,7 @@ const Introduction = () => {
   const previewText = (name: Preview) => (
     <span
       tabIndex={0}
-      className="cursor-default whitespace-nowrap text-link underline decoration-skyward underline-offset-4 hover:decoration-current"
+      className="cursor-default whitespace-nowrap inline-link"
       aria-controls="intro-photos"
       onPointerEnter={(event) => {
         if (event.pointerType === 'mouse') setPreview(name)
@@ -44,13 +52,12 @@ const Introduction = () => {
           >
             hi, i&apos;m angela!
           </h1>
-          <div className="flex flex-col gap-4 text-[16px] font-geist tracking-[-0.02em] leading-[1.6] sm:text-[17px]">
-            <p className="text-ink text-balance animate-fade-in-up" style={{ animationDelay: '120ms' }}>
-              I’m a storyteller who likes turning ideas into experiences and products people enjoy.
-              Outside of work, you can find me on a {previewText('mountain')} or in the{' '}
-              <span className="whitespace-nowrap">{previewText('dance studio')} ٩(ᵔᴗᵔ )و</span>
-            </p>
-          </div>
+          <p className="text-balance animate-fade-in-up" style={{ animationDelay: '120ms' }}>
+            I’m a storyteller who likes turning <IdeaArrow /><br />
+            and products people connect with.
+            Outside of work, you can find me on a {previewText('mountain')} or in the{' '}
+            <span className="whitespace-nowrap">{previewText('dance studio')} ٩(ᵔᴗᵔ )و</span>
+          </p>
         </div>
         <PhotoStamp preview={preview} />
       </div>
@@ -66,35 +73,19 @@ export const HomePage = () => (
     <TimelineSection items={experiences} showTimeline={false} title="experience" />
 
     <section className="flex flex-col gap-5 md:gap-6">
-      <div className="flex flex-col gap-1">
+      <div className="ruled-heading">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-[26px] leading-[1.2] sm:text-[30px] sm:leading-[1.6]">featured projects</h2>
-          </div>
-          <Link className="inline-flex min-h-11 items-center font-body text-[14px] text-primary underline-offset-4 hover:text-accent sm:text-[16px]" to="/work">
+          <h2>featured projects</h2>
+          <Link className="inline-flex min-h-11 items-center font-body text-caption text-primary underline-offset-4 hover:text-[color:var(--hover-text)] sm:text-body" to="/work">
             view all
           </Link>
         </div>
         <div className="bg-divider relative h-[1px] w-full flex-none overflow-hidden" />
       </div>
       <div className="project-grid">
-        {featuredProjects.slice(0, 2).map((project) => {
-          const cardContent = projectCardContent[project.id]
-
-          return (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              compactOnMobile
-              displayTitle={cardContent.title}
-              supportingLine={cardContent.accolade}
-              supportingIcon={cardContent.icon}
-              projectMetadataSupportingStyle
-              showCategory={false}
-              showDescription={false}
-            />
-          )
-        })}
+        {featuredProjects.slice(0, 2).map(project => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
       </div>
     </section>
 

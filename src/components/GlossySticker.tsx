@@ -13,7 +13,7 @@ type StickerProps = {
 
 // Measure the stationary wrapper so the sticker's tilt never feeds back into its own offsets.
 function followPointer(event: PointerEvent<HTMLSpanElement>) {
-  if (event.pointerType !== 'mouse') return
+  if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const { currentTarget, clientX, clientY } = event
   const box = currentTarget.getBoundingClientRect()
   const x = (clientX - box.left) / box.width - 0.5

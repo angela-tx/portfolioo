@@ -98,7 +98,7 @@ const Favourites = () => {
             >
               <span
                 tabIndex={0}
-                className="text-link underline decoration-skyward underline-offset-4 hover:decoration-current"
+                className="inline-link"
                 aria-controls="interest-photos"
                 onFocus={(event) => {
                   if (event.currentTarget.matches(':focus-visible')) setPreview(photo)
@@ -208,9 +208,9 @@ const PhotoRoll = () => {
 
   return (
     <section aria-labelledby="mountains-title">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-x-2">
         <h2 id="mountains-title">mountains explored: {hikes.length}</h2>
-        <div className="photo-controls flex shrink-0 gap-1">
+        <div className="photo-controls ml-auto flex shrink-0 gap-1">
           <button type="button" aria-label="Previous photos" disabled={atStart} onClick={() => move(-1)}>←</button>
           <button type="button" aria-label="Next photos" disabled={atEnd} onClick={() => move(1)}>→</button>
         </div>

@@ -45,13 +45,16 @@ export type ProjectStory = {
     year: string
   }
   summary: string
+  summaryLink?: LinkItem
   sections: {
     title: string
     text?: string
     bullets?: string[]
+    closing?: string
     quote?: string
     inlineVisual?: { src: string; alt: string }
     inlineCaption?: string
+    link?: LinkItem
   }[]
   gallery?: { src: string; alt: string }[]
   closing?: string

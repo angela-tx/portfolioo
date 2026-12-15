@@ -1,196 +1,118 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { CaseFigure, CaseQuote, CaseSection, CaseSplit } from '../components/CaseParts'
+import { CaseBullets } from '../components/CaseBullets'
+import { EncoreCase } from '../components/EncoreCase'
+import { SafespaceCase } from '../components/SafespaceCase'
+import { CaseIntro } from '../components/CaseIntro'
+import { BananaCase } from '../components/BananaCase'
+import { BlueprintCase } from '../components/BlueprintCase'
+import { Navigate, useParams } from 'react-router-dom'
 import { projectStories } from '../data'
-import { projectCardContent } from '../data/projectCardContent'
-import { StorySection } from '../components/StorySection'
-
-const BlueprintRecap = () => {
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const [started, setStarted] = useState(false)
-  const [failed, setFailed] = useState(false)
-
-  const play = async () => {
-    const video = videoRef.current
-    if (!video) return
-    video.focus({ preventScroll: true })
-    try {
-      await video.play()
-    } catch {
-      // Leave native controls available if the browser blocks scripted playback.
-      setStarted(true)
-    }
-  }
-
-  return (
-    <figure className="flex flex-col gap-3">
-      <div className="relative aspect-video overflow-hidden rounded-[6px] bg-ink">
-        <video
-          ref={videoRef}
-          className="block h-full w-full object-contain"
-          src="/blueprint-closing.mp4"
-          poster="/project-blueprint.webp"
-          aria-label="BluePrint conference recap"
-          preload="metadata"
-          playsInline
-          controls={started}
-          controlsList="nodownload noplaybackrate"
-          disablePictureInPicture
-          tabIndex={started ? 0 : -1}
-          onPlay={() => setStarted(true)}
-          onError={() => setFailed(true)}
-        />
-        {!started && !failed && (
-          <button
-            type="button"
-            onClick={play}
-            aria-label="Play BluePrint conference recap"
-            className="group absolute inset-0 grid place-items-center focus-visible:outline-offset-[-4px]"
-          >
-            <span className="grid h-14 w-14 place-items-center rounded-full bg-ink/95 text-white ring-1 ring-white/70 transition-colors group-hover:bg-title group-focus-visible:ring-4 sm:h-16 sm:w-16">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M7 4.5L19 12L7 19.5Z" />
-              </svg>
-            </span>
-          </button>
-        )}
-      </div>
-      <figcaption className="text-left text-[14px] text-primary">
-        Conference recap video by Ali Hosseini with BizTech media
-        {failed && (
-          <span role="alert" className="mt-2 block">
-            Video unavailable. <a className="text-link underline" href="/blueprint-closing.mp4">Open the video directly</a>
-          </span>
-        )}
-      </figcaption>
-    </figure>
-  )
-}
 
 export const ProjectPage = () => {
   const { slug } = useParams()
   const story = projectStories.find((item) => item.id === slug)
-  useEffect(() => {
-    if (!slug) return
-    const html = document.documentElement
-    const body = document.body
-    const previousHtmlBehavior = html.style.scrollBehavior
-    const previousBodyBehavior = body.style.scrollBehavior
-
-    html.style.scrollBehavior = 'auto'
-    body.style.scrollBehavior = 'auto'
-    window.scrollTo({ top: 0, left: 0 })
-
-    // Restore whatever was set inline before this effect
-    return () => {
-      html.style.scrollBehavior = previousHtmlBehavior
-      body.style.scrollBehavior = previousBodyBehavior
-    }
-  }, [slug])
-
   if (!story) {
     return <Navigate to="/work" replace />
   }
 
-  const caseStudyTitle = projectCardContent[story.id]?.title ?? story.headline
-  const isBlueprint = story.id === 'blueprint'
-  const heroWrapperClass = isBlueprint
-    ? 'overflow-hidden rounded-[6px]'
-    : 'overflow-hidden rounded-[6px] border border-[#d8d6ea] bg-white shadow-soft'
-
-  const achievementLabel =
-    story.id === 'banana-art-lab'
-      ? 'stream winner - flui design competition'
-      : story.id === 'encore'
-      ? 'stream winner - stormhacks'
-      : story.id === 'blueprint'
-      ? 'top conference - sauder cus 2026'
-      : story.id === 'marketing-association-membership-portal'
-      ? 'top club - sauder cus 2026'
-      : story.id === 'safespace'
-      ? '1st place advanced & best pitch - UXathon'
-      : ''
-
-  const compactMetadata = (
-    <div className="flex flex-wrap items-start gap-x-8 gap-y-4">
-      <div className="flex shrink-0 flex-col gap-2">
-        <span className="font-body text-[11px] uppercase tracking-[0.12em] text-muted">Year</span>
-        <span className="font-body text-[16px] text-primary">{story.meta.year}</span>
-      </div>
-      <div className="flex flex-col gap-2">
-        <span className="font-body text-[11px] uppercase tracking-[0.12em] text-muted">Links</span>
-        <div className="flex flex-wrap items-center gap-2">
-          {story.meta.links.map((link) => (
-            <a
-              key={link.url}
-              className="group inline-flex min-h-[44px] items-start font-body text-[14px] text-primary focus-visible:outline-none"
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="inline-flex h-[26px] items-center justify-center gap-1 rounded-[6px] bg-[#f4f2fa] px-3 transition-colors duration-200 group-hover:bg-[#ebe8f5] group-focus-visible:ring-2 group-focus-visible:ring-[#65638f] group-focus-visible:ring-offset-2">
-                {link.label}
-                <span aria-hidden="true">↗</span>
-              </span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-
-  return (
-    <div className="flex flex-col gap-10 md:gap-12">
-      <div className="flex flex-col gap-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 text-[12px] uppercase tracking-[0.12em] text-muted">
-          <div className="flex flex-wrap items-center gap-3">
-            <Link className="inline-flex items-center gap-2 font-body text-primary no-underline hover:text-accent" to="/work">
-              <svg className="h-[14px] w-[14px]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M19 12H5M11 18l-6-6 6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              all projects
-            </Link>
-          </div>
-          {achievementLabel ? (
-            <span className="inline-flex items-center gap-2 font-body text-[12px] uppercase tracking-[0.12em] text-muted">
-              <svg
-                className="h-[14px] w-[14px]"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M4 22h16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              {achievementLabel}
+  if (story.id === 'encore') return <EncoreCase story={story} />
+  if (story.id === 'doomagotchi') {
+    const [overview] = story.sections
+    const [diagram] = story.gallery ?? []
+    return (
+      <article className="case-study">
+        <CaseIntro
+          story={story}
+          name={story.title}
+          alt="How does it work? Doomie’s health changes as you browse, with reactions powered by Gemini, JavaScript and Twilio."
+          size={[1920, 1080]}
+          result="+5 HP" resultLabel="per video"
+        >
+          <CaseBullets pinnedEvent="SFU SillyHacks" intro />
+        </CaseIntro>
+        <CaseSection title={overview.title}>
+          <CaseQuote>{overview.quote}</CaseQuote>
+          <p>{overview.text}</p>
+          <CaseBullets items={overview.bullets} />
+        </CaseSection>
+        {diagram && <CaseFigure {...diagram} />}
+      </article>
+    )
+  }
+  if (story.id === 'blueprint') return <BlueprintCase story={story} />
+  if (story.id === 'safespace') return <SafespaceCase story={story} />
+  if (story.id === 'banana-art-lab') return <BananaCase story={story} />
+  if (story.id === 'marketing-association-membership-portal') {
+    return (
+      <article className="case-study">
+        <CaseIntro
+          story={story}
+          name={story.title}
+          compactTitle
+          result="500+"
+          resultLabel="Active members"
+          stacked
+          media={
+            <CaseFigure src={story.hero} size={[1518, 1078]} eager
+              alt="MA Mentorship Hub with filters for company, role and topic"
+              caption="50+ alumni and current execs across 19 companies in the MA Mentorship Hub" />
+          }
+        >
+          <CaseBullets items={['Generated $6,000+ in revenue', 'Reduced admin workload by 50%']} intro />
+        </CaseIntro>
+      </article>
+    )
+  }
+  if (story.id === 'hootsuite') {
+    return (
+      <article className="case-study">
+        <CaseIntro
+          story={story}
+          name="Hootsuite Marketing Transformation Intern"
+          compactTitle
+          alt="Hootsuite Enterprise landing page with product messaging and a demo request"
+          size={[2314, 1652]}
+        />
+      </article>
+    )
+  }
+  if (story.id === 'bakd-cookies-consulting') {
+    const drinks = story.sections.find(section => section.inlineVisual)
+    return (
+      <article className="case-study">
+        <CaseIntro
+          story={story}
+          name="BAK’D Cookies"
+          alt="BAK’D packaging, digital marketing and product concepts with illustrated cookie characters"
+          size={[1920, 1080]}
+          coverClassName="aspect-[5/2] object-cover"
+          result={
+            <span className="whitespace-nowrap">
+              <svg aria-hidden="true" className="inline-block h-[0.7em] w-[0.5em] align-baseline" viewBox="0 0 30 42" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M15 42V2M2 16 15 2l13 14" />
+              </svg>{' '}
+              12%<span className="sr-only"> increase in </span>
             </span>
-          ) : null}
-        </div>
-
-        <div className="flex flex-col gap-6">
-          <div className="page-intro">
-            <h1 className="max-w-[920px] text-[clamp(38px,5vw,68px)] leading-[1.05] text-title">{caseStudyTitle}</h1>
-            {compactMetadata}
+          }
+          resultLabel="conversion across channels"
+          stacked
+        />
+        <CaseSplit wideText>
+          <div className="grid gap-8">
+            {story.sections.map(section => (
+              <CaseSection key={section.title} title={section.title}>
+                <p>{section.text}</p>
+              </CaseSection>
+            ))}
           </div>
+          {drinks?.inlineVisual && (
+            <CaseFigure {...drinks.inlineVisual} size={[728, 790]} caption={drinks.inlineCaption}
+              className="mx-auto w-full max-w-[400px]" crop="aspect-square object-cover" />
+          )}
+        </CaseSplit>
+      </article>
+    )
+  }
 
-          <div className="pt-6">
-            <p className="font-body text-[17px] leading-[1.7] text-primary">{story.summary}</p>
-          </div>
-        </div>
-      </div>
-
-      <div className={heroWrapperClass}>
-        {isBlueprint ? (
-          <BlueprintRecap />
-        ) : (
-          <img className="h-full w-full object-cover" src={story.hero} alt={`${caseStudyTitle} hero`} loading="lazy" />
-        )}
-      </div>
-
-      <StorySection story={story} />
-    </div>
-  )
+  return <Navigate to="/work" replace />
 }

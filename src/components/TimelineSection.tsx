@@ -17,8 +17,8 @@ export const TimelineSection = ({
   title,
 }: TimelineSectionProps) => (
   <section className={`flex flex-col gap-5 ${className}`}>
-    <div className="flex flex-col gap-1">
-      <h2 className="font-display text-[26px] leading-[1.2] text-title sm:text-[30px] sm:leading-[1.6]">{title}</h2>
+    <div className="ruled-heading">
+      <h2>{title}</h2>
       <div className="h-[1px] w-full bg-divider" />
     </div>
     <div className="relative flex flex-col">
@@ -47,7 +47,7 @@ export const TimelineSection = ({
             style={{ animationDelay: `${150 + index * 40}ms` }}
           >
             <span
-              className={`absolute inset-y-1 right-0 rounded-[6px] bg-transparent transition-colors duration-150 md:group-hover:bg-accent-soft md:group-focus-within:bg-accent-soft ${showTimeline ? 'left-6' : 'left-0'}`}
+              className="absolute inset-x-0 inset-y-1 rounded-[6px] bg-transparent transition-colors duration-150 md:col-[-3/-1] md:-inset-x-1.5 md:group-hover:bg-[var(--hover-surface)] md:group-focus-within:bg-[var(--hover-surface)]"
               aria-hidden="true"
             />
             {showTimeline ? (
@@ -69,10 +69,10 @@ export const TimelineSection = ({
               {item.logo ? <img className="max-h-6 max-w-8 object-contain" src={item.logo} alt="" /> : null}
             </div>
             <div className="relative flex min-w-0 flex-col gap-0.5 px-2">
-              <span className="font-geist text-[11px] font-medium uppercase tracking-[0.09em] text-muted">
+              <span className="meta-label">
                 {company || 'Independent'}
               </span>
-              <span className="font-geist text-[15px] font-medium tracking-[-0.01em] text-primary sm:text-[16px]">
+              <span className="text-supporting font-normal tracking-[-0.01em] text-primary sm:text-body">
                 {role.trim()}
                 {roleContext ? <span className="text-muted"> | {roleContext}</span> : null}
               </span>
@@ -82,9 +82,9 @@ export const TimelineSection = ({
                 showTimeline ? 'col-start-3 md:col-start-4' : 'col-start-2 md:col-start-3'
               }`}
             >
-              <span className="whitespace-nowrap text-left font-geist text-[12px] text-muted md:text-right">{item.dates}</span>
+              <span className="whitespace-nowrap text-left text-small text-muted md:text-right">{item.dates}</span>
               {item.link ? (
-                <span className="text-[13px] text-accent transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+                <span className="text-small text-muted transition-transform duration-200 md:motion-safe:-translate-x-0.5 md:motion-safe:group-hover:translate-x-0" aria-hidden="true">
                   ↗
                 </span>
               ) : null}
@@ -92,7 +92,7 @@ export const TimelineSection = ({
           </article>
         )
         const linkClassName =
-          'block rounded-[6px] outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2'
+          'block rounded-[6px]'
 
         if (item.link?.startsWith('/')) {
           return (
