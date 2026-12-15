@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import './PhotoDiary.css'
 
 const prints = [
@@ -11,8 +11,12 @@ const prints = [
 ]
 
 export function PhotoDiary() {
-  const dialog = useRef<HTMLDialogElement>(null)
   const [selected, setSelected] = useState<(typeof prints)[number] | null>(null)
+  const dialog = useRef<HTMLDialogElement>(null)
+
+  useLayoutEffect(() => {
+    if (selected) dialog.current?.showModal()
+  }, [selected])
 
   return (
     <section id="photo-diary" aria-labelledby="diary-title">
@@ -25,9 +29,10 @@ export function PhotoDiary() {
             className="diary-print"
             aria-label={`Enlarge photo — ${photo.caption}`}
             aria-haspopup="dialog"
-            onClick={() => {
+            onClick={event => {
+              // Give Safari a specific focus target to restore when the dialog closes.
+              event.currentTarget.focus({ preventScroll: true })
               setSelected(photo)
-              dialog.current?.showModal()
             }}
           >
             <span className="diary-frame" data-tape={photo.tape}>
@@ -40,20 +45,22 @@ export function PhotoDiary() {
         ))}
         <span className="diary-note">bits n pieces</span>
       </div>
-      <dialog
-        className="diary-preview"
-        ref={dialog}
-        aria-label={selected?.caption}
-        onClose={() => setSelected(null)}
-        onClick={event => {
-          if (event.target === event.currentTarget) dialog.current?.close()
-        }}
-      >
-        <button type="button" className="block w-full cursor-zoom-out" aria-label="Close photo" onClick={() => dialog.current?.close()}>
-          {selected && <img src={selected.src} alt={selected.caption} />}
-          <span className="block py-2 text-center">{selected?.caption}</span>
-        </button>
-      </dialog>
+      {selected && (
+        <dialog
+          className="diary-preview"
+          ref={dialog}
+          aria-label={selected.caption}
+          onClose={() => setSelected(null)}
+          onClick={event => {
+            if (event.target === event.currentTarget) event.currentTarget.close()
+          }}
+        >
+          <button type="button" aria-label="Close photo" onClick={() => dialog.current?.close()}>
+            <img src={selected.src} alt={selected.caption} />
+            <span className="block py-2 text-center">{selected.caption}</span>
+          </button>
+        </dialog>
+      )}
     </section>
   )
 }

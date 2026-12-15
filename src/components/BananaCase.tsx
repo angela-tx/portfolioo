@@ -18,7 +18,7 @@ export function BananaCase({ story }: { story: ProjectStory }) {
         size={[1982, 860]}
         result="1st" resultLabel="of 40 teams"
       >
-        <CaseBullets pinnedEvent="FLUI Design Competition" intro />
+        <CaseBullets pinnedEvent="FLUI Design Competition" items={['Stream Winner']} intro />
       </CaseIntro>
 
       <CaseSplit>

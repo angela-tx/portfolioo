@@ -16,7 +16,7 @@ export function EncoreCase({ story }: { story: ProjectStory }) {
         size={[2230, 1250]}
         result="2/220" resultLabel="projects"
       >
-        <CaseBullets pinnedEvent="SFU StormHacks" intro />
+        <CaseBullets pinnedEvent="SFU StormHacks" items={['Stream Winner']} intro />
       </CaseIntro>
 
       <CaseSection title={problem.title}>

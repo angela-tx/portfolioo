@@ -1,12 +1,12 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  future: { hoverOnlyWhenSupported: true },
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
         primary: '#000000',
         title: '#23395d',
-        headline: '#173f72',
         ink: '#203c5a',
         link: '#34597f',
         skyward: '#607ea5',
@@ -22,7 +22,6 @@ module.exports = {
         supporting: '0.9375rem',
         caption: '0.875rem',
         small: '0.8125rem',
-        label: '0.6875rem',
       },
       fontFamily: {
         body: ['Geist', 'system-ui', '-apple-system', 'sans-serif'],

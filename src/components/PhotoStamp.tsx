@@ -9,13 +9,13 @@ const photos = [
 ]
 
 export const PhotoStamp = ({ preview }: { preview: Preview | null }) => (
-  <div className="photo-stamp" id="intro-photos">
+  <div className="photo-stamp portrait-surface" id="intro-photos" onContextMenu={event => event.preventDefault()}>
     <div className="stamp-paper">
       <div className="stamp-window">
         {photos.map(({ name, src, alt, position }) => (
           <img
             key={src}
-            className="absolute inset-0 h-full w-full object-cover motion-safe:transition-opacity motion-safe:duration-200 aria-hidden:opacity-0"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover motion-safe:transition-opacity motion-safe:duration-200 aria-hidden:opacity-0"
             style={{ objectPosition: position }}
             src={src}
             alt={alt}

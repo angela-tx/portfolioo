@@ -110,7 +110,10 @@
   border-radius: 50%;
 }
 
-.photo-controls button:enabled:hover { background: #eef4fc; }
+@media (hover: hover) and (pointer: fine) {
+  .photo-controls button:enabled:hover { background: #eef4fc; }
+}
+.photo-controls button:enabled:active { background: #eef4fc; }
 .photo-controls button:disabled { opacity: .24; cursor: default; }
 
 @media (prefers-reduced-motion: no-preference) {

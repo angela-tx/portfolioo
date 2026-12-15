@@ -33,12 +33,17 @@
     @apply m-0 text-primary leading-[1.6];
   }
 
+  a, button, .photo-preview-text, .project-name {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
   a {
     @apply text-primary;
   }
 
-  a:hover {
-    color: var(--hover-text);
+  @media (hover: hover) and (pointer: fine) {
+    a:hover { color: var(--hover-text); }
   }
 
   * {
@@ -47,12 +52,22 @@
 }
 
 @layer components {
-  .meta-label {
-    @apply font-body text-label font-medium uppercase tracking-[0.08em] text-muted;
+  .inline-link, .photo-preview-text {
+    @apply text-link decoration-skyward;
+    transition: text-decoration-color 180ms ease;
   }
 
   .inline-link {
-    @apply text-link underline decoration-skyward underline-offset-4 hover:text-link hover:decoration-current;
+    @apply underline hover:text-link hover:decoration-current;
+  }
+
+  .photo-preview-text:focus-visible {
+    @apply underline decoration-dotted;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .photo-preview-text { @apply underline decoration-dotted; }
+    .photo-preview-text:hover { @apply decoration-current; }
   }
 
   .case-study {
@@ -84,27 +99,20 @@
     overflow-wrap: anywhere;
   }
 
+  .project-name {
+    @apply decoration-skyward;
+  }
+
+  .project-grid a:focus-visible .project-name { text-decoration-line: underline; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .project-grid a:hover .project-name { text-decoration-line: underline; }
+  }
+
   @media (max-width: 639px) {
     .project-grid { row-gap: 36px; }
 
-    /* Share thumbnail, title and award rows across each pair of cards. */
-    .project-grid > a {
-      display: grid;
-      grid-row: span 3;
-      grid-template-rows: subgrid;
-      row-gap: 8px;
-    }
-
-    .project-grid .project-details { display: contents; }
     .project-grid .project-thumbnail > :is(img, video) { aspect-ratio: 3 / 2; }
-    .project-grid .project-details h3 { margin: 0; }
-    .project-grid .project-name { display: block; font-weight: 500; }
-    .project-grid .project-summary {
-      display: block;
-      margin-top: 3px;
-      @apply text-caption;
-      color: #414857;
-    }
   }
 
   .page-intro {
@@ -113,7 +121,7 @@
 
   .page-intro p { color: inherit; }
   .page-intro h1 {
-    @apply text-headline leading-[1.05];
+    @apply leading-[1.05];
     font-size: clamp(46px, 7vw, 76px);
   }
 
@@ -137,6 +145,11 @@
   }
 }
 
+.portrait-surface {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
 .wing-link::before {
   content: '';
   width: 39px;
@@ -146,8 +159,65 @@
   transition: background-color 180ms ease;
 }
 
-.wing-link:is(:hover, :focus-visible)::before {
-  background: var(--hover-text);
+.wing-link:is(:focus-visible, :active, [data-sparkle])::before {
+  background-color: var(--hover-text);
+}
+
+/* SAP's visible mark occupies 439px of its 634px canvas. */
+.experience-logo[src$="experience-sap.webp"] {
+  transform: translateX(-.3px) scale(1.445);
+}
+
+@media (min-width: 768px) {
+  .timeline-entry {
+    grid-template-columns: 34px 13.75rem minmax(0, 1fr) auto;
+    min-height: 3rem;
+    align-content: center;
+    padding-block: 0;
+  }
+}
+
+.previous-role { display: none; }
+
+@media (min-width: 768px) {
+  .previous-role { display: inline; visibility: hidden; }
+}
+
+.role-toggle::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  border: solid theme('colors.muted');
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.role-toggle[aria-expanded=true]::after { transform: rotate(225deg); }
+
+@media (hover: none), (pointer: coarse) {
+  .previous-role[data-expanded=true] { display: inline; visibility: visible; }
+}
+
+.timeline-row > :focus-visible .timeline-highlight {
+  background-color: var(--hover-surface);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .role-toggle { display: none; }
+  .timeline-row:hover .previous-role,
+  .timeline-row > :focus-visible .previous-role { display: inline; visibility: visible; }
+  .wing-link:hover::before { background-color: var(--hover-text); }
+  .wing-link:hover { --twinkle: wing-sparkle; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .timeline-link { -webkit-tap-highlight-color: transparent; }
+  .timeline-link:active .timeline-highlight {
+    background-color: var(--hover-surface);
+    transition-duration: 0s;
+  }
 }
 
 .wing-link path {
@@ -161,11 +231,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .wing-link:is(:hover, :focus-visible) path {
-    animation: wing-sparkle 650ms ease-out;
+  .wing-link:focus-visible, .wing-link[data-sparkle] { --twinkle: wing-sparkle; }
+  .wing-link path {
+    animation: var(--twinkle, none) 650ms ease-out;
   }
 
-  .wing-link:is(:hover, :focus-visible) path + path {
+  .wing-link path + path {
     animation-delay: 120ms;
   }
 }
@@ -191,21 +262,38 @@
   clip-path: polygon(1% 18%, 38% 8%, 67% 11%, 100% 0, 98% 84%, 63% 92%, 30% 88%, 0 100%);
 }
 
-.animate-page {
-  animation: pageBlur 280ms ease-out;
+.sakura-highlight svg {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  top: 50%;
+  left: -.44em;
+  width: calc(100% + .88em);
+  height: 1.65em;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: rgb(var(--sakura-rgb));
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--circle-visible, 0));
+  opacity: var(--circle-visible, 0);
+  transition: opacity 140ms ease, stroke-dashoffset 440ms ease-in-out;
 }
 
-@keyframes pageBlur {
-  0% {
-    opacity: 0;
-    filter: blur(6px);
-    transform: translateY(8px);
-  }
-  100% {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
-  }
+@media (hover: hover) and (pointer: fine) {
+  .sakura-highlight:hover { --circle-visible: 1; }
+}
+
+.sakura-highlight:focus-visible { --circle-visible: 1; }
+
+.animate-page {
+  animation: pageFade 180ms ease-out;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 html {

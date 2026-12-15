@@ -1,5 +1,7 @@
 import type { FeaturedProject, ExperienceItem, GalleryItem, AboutGalleryItem, ProjectStory } from '../types'
 
+export const linkedInUrl = 'https://www.linkedin.com/in/angelatxhuang/'
+
 export const featuredProjects: FeaturedProject[] = [
     {
         id: 'banana-art-lab',
@@ -103,7 +105,7 @@ export const allProjects: FeaturedProject[] = [
     },
 ]
 
-export const leadership: ExperienceItem[] = [
+export const community: ExperienceItem[] = [
   {
     role: 'Marketing Coordinator | Previously Sponsorships @ Unlimited Dance Club',
     dates: '2025 - Present',
@@ -116,7 +118,7 @@ export const leadership: ExperienceItem[] = [
     detail: '',
   },
     {
-    role: 'Marketing Director | Previously Conference Director, First Year Representative @ UBC BizTech',
+    role: 'Marketing Director | Previously Conference Director, FYR @ UBC BizTech',
     link: '/work/blueprint',
     dates: '2024 - Present',
     detail: '',
@@ -184,6 +186,7 @@ export const projectStories: ProjectStory[] = [
         },
         summary:
             "I led BluePrint, Vancouver’s largest collegiate tech conference, for my club with 900+ members. Our mission was to help students find their place in the industry through workshops, networking, and mentor chats. Won Top Conference from the UBC Sauder School of Business!",
+        summaryLink: { label: 'my club', url: 'https://www.ubcbiztech.com/about' },
         sections: [
             {
                 title: 'what I did!',
@@ -498,7 +501,7 @@ export const projectStories: ProjectStory[] = [
             year: 'Jan 2026 - Apr 2026',
         },
         summary:
-            'I worked across marketing strategy and campaign operations to strengthen Hootsuite’s product messaging and convert enterprise customers.\n\nContact me for more details :)',
+            'I worked across marketing strategy and campaign operations to strengthen Hootsuite’s product messaging and convert enterprise customers. Contact me for more details.',
         sections: [],
     },
     {

@@ -34,7 +34,8 @@ const Portrait = () => {
   return (
     <button
       type="button"
-      className="portrait"
+      className="portrait portrait-surface"
+      onContextMenu={event => event.preventDefault()}
       aria-label="Flip between a sprout figurine and my portrait"
       aria-pressed={showPhoto}
       onClick={() => setShowPhoto(!showPhoto)}
@@ -64,7 +65,7 @@ const Portrait = () => {
         width={736}
         height={736}
       />
-      <img className="portrait-photo" src="/angela-portrait.jpg" alt="Angela Huang" aria-hidden={!showPhoto} />
+      <img className="portrait-photo" src="/angela-portrait.jpg" alt="Angela Huang" aria-hidden={!showPhoto} draggable={false} />
     </button>
   )
 }
@@ -98,7 +99,7 @@ const Favourites = () => {
             >
               <span
                 tabIndex={0}
-                className="inline-link"
+                className="photo-preview-text"
                 aria-controls="interest-photos"
                 onFocus={(event) => {
                   if (event.currentTarget.matches(':focus-visible')) setPreview(photo)
@@ -270,7 +271,7 @@ export const AboutPage = () => {
       <Favourites />
       <PhotoRoll />
       <PhotoDiary />
-      <ContactSection showCoffee />
+      <ContactSection />
     </div>
   )
 }
