@@ -1,9 +1,10 @@
 import './PhotoStamp.css'
 
-export type Preview = 'mountain' | 'dance studio'
+export type Preview = 'experiences' | 'mountain' | 'dance studio'
 
 const photos = [
   { name: null, src: '/angela-umbrella.webp', alt: 'Angela Huang holding a clear umbrella on a rainy city street', position: '53% 32%' },
+  { name: 'experiences', src: '/blueprint-mc-preview.jpg', alt: 'Angela emceeing the BluePrint conference on stage', position: '40% 70%' },
   { name: 'mountain', src: '/stawamus.webp', alt: 'Angela overlooking the mountains and water at Stawamus Chief', position: 'center 70%' },
   { name: 'dance studio', src: '/dance-team.webp', alt: 'Angela with her competitive dance team', position: 'center' },
 ]

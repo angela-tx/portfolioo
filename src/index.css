@@ -71,7 +71,7 @@
   }
 
   .case-study {
-    @apply flex flex-col gap-12 text-body leading-[1.6] md:gap-16;
+    @apply flex flex-col gap-12 text-supporting sm:text-body leading-[1.6] md:gap-16;
   }
 
   .case-heading {
@@ -239,6 +239,27 @@
   isolation: isolate;
 }
 
+.sakura-highlight .photo-preview-text {
+  position: relative;
+  text-decoration: underline dotted transparent 1px;
+}
+
+.sakura-highlight .photo-preview-text::before {
+  content: '';
+  position: absolute;
+  inset: 0 -0.15em 0 0;
+  z-index: -1;
+  background: white;
+  opacity: 0;
+}
+
+.sakura-highlight[data-active=true] .photo-preview-text { text-decoration-color: currentColor; }
+.sakura-highlight[data-active=true] .photo-preview-text::before { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sakura-highlight .photo-preview-text::before { transition: opacity 180ms ease; }
+}
+
 .sakura-highlight::before {
   content: '';
   position: absolute;
@@ -248,31 +269,6 @@
   background: rgb(var(--sakura-rgb) / 45%);
   clip-path: polygon(1% 18%, 38% 8%, 67% 11%, 100% 0, 98% 84%, 63% 92%, 30% 88%, 0 100%);
 }
-
-.sakura-highlight svg {
-  position: absolute;
-  pointer-events: none;
-  z-index: -1;
-  top: 50%;
-  left: -.44em;
-  width: calc(100% + .88em);
-  height: 1.65em;
-  transform: translateY(-50%);
-  fill: none;
-  stroke: rgb(var(--sakura-rgb));
-  stroke-width: 1.55;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - var(--circle-visible, 0));
-  opacity: var(--circle-visible, 0);
-  transition: opacity 140ms ease, stroke-dashoffset 440ms ease-in-out;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .sakura-highlight:hover { --circle-visible: 1; }
-}
-
-.sakura-highlight:focus-visible { --circle-visible: 1; }
 
 .animate-page {
   animation: pageFade 180ms ease-out;

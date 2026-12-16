@@ -31,7 +31,7 @@ export function CaseIntro(props: CaseIntroProps) {
         </div>
       </header>
 
-      <div className={result ? 'grid items-start gap-6 sm:grid-cols-[minmax(16rem,1fr)_2fr] sm:gap-10' : undefined}>
+      <div className={result ? 'grid items-start gap-4 min-[360px]:grid-cols-[minmax(7rem,7fr)_minmax(0,13fr)] sm:grid-cols-[minmax(16rem,1fr)_2fr] sm:gap-10' : undefined}>
         {result && (
           <div>
             <CaseStat value={result} unit={resultLabel} stacked={stacked} />

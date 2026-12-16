@@ -6,20 +6,6 @@ import { PhotoStamp, type Preview } from '../components/PhotoStamp'
 import { HomeCursorTrail } from '../components/HomeCursorTrail'
 import { TimelineSection } from '../components/TimelineSection'
 
-const IdeaArrow = () => (
-  <span className="sakura-highlight whitespace-nowrap" tabIndex={0}>
-    ideas
-    <span className="sr-only"> into </span>
-    <span aria-hidden="true" className="mx-1">→</span>
-    <span className="relative">
-      experiences
-      <svg aria-hidden="true" viewBox="0 0 116 28" preserveAspectRatio="none">
-        <path pathLength="1" d="M88 3.8C65 .1 17 3 5 12C-9 24 36 27 63 25.7C95 24.4 119 18.9 113.4 10.9C109 4.4 82 1.1 58 2.1" />
-      </svg>
-    </span>
-  </span>
-)
-
 const Introduction = () => {
   const [preview, setPreview] = useState<Preview | null>(null)
 
@@ -57,7 +43,11 @@ const Introduction = () => {
             hi, i&apos;m angela!
           </h1>
           <p className="md:text-balance animate-fade-in-up" style={{ animationDelay: '120ms' }}>
-            I’m a storyteller who likes turning <IdeaArrow />{' '}<br className="hidden md:block" />
+            I’m a storyteller who likes turning <span className="sakura-highlight whitespace-nowrap" data-active={preview === 'experiences'}>
+              ideas<span className="sr-only"> into </span>
+              <span aria-hidden="true" className="mx-1">→</span>
+              {previewText('experiences')}
+            </span>{' '}<br className="hidden md:block" />
             and <span className="max-md:whitespace-nowrap">products people</span>{' '}<br className="md:hidden" />connect with.
             Outside of work, you can find me on a {previewText('mountain')} or in the{' '}
             {previewText('dance studio')}.

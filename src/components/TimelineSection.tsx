@@ -37,7 +37,7 @@ export const TimelineSection = ({
                 className="timeline-highlight absolute -inset-x-1.5 inset-y-1 col-[2/-1] rounded-[6px] bg-transparent transition-colors duration-150 group-hover:bg-[var(--hover-surface)]"
                 aria-hidden="true"
               />
-              <div className="relative flex h-[1.6rem] items-center" aria-hidden="true">
+              <div className="relative flex h-[1.6rem] items-center max-md:row-span-3 max-md:self-center" aria-hidden="true">
                 {item.logo ? (
                   <img className="experience-logo mx-auto size-6 object-contain" src={item.logo} alt="" />
                 ) : (
@@ -77,7 +77,7 @@ export const TimelineSection = ({
               {roleContext && (
                 <button
                   type="button"
-                  className="role-toggle absolute -left-[5px] top-0.5 size-11"
+                  className="role-toggle absolute -left-[5px] top-1/2 size-11 -translate-y-1/2"
                   aria-expanded={expandedRole}
                   aria-label={`Previous roles at ${company}`}
                   onClick={() => setExpanded(expandedRole ? null : item.role)}

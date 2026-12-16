@@ -23,9 +23,9 @@ export function CaseStat({ value, unit, stacked }: {
   stacked?: boolean
 }) {
   return (
-    <p className="font-display text-[52px] leading-none text-title sm:text-[60px]">
+    <p className="font-display text-[38px] leading-none text-title sm:text-[60px]">
       {value}{' '}
-      {unit && <span className={`text-[32px] ${stacked ? 'mt-1 block' : ''}`}>{unit}</span>}
+      {unit && <span className={`text-[22px] sm:text-[32px] min-[360px]:max-sm:mt-1 min-[360px]:max-sm:block ${stacked ? 'mt-1 block' : ''}`}>{unit}</span>}
     </p>
   )
 }

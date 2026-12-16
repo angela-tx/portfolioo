@@ -23,7 +23,7 @@ section{padding:48px 0 8px;scroll-margin-top:12px}section+section{border-top:1px
 small,.note,footer{font-size:14px;color:var(--muted)}
 .kicker,th{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
 .kicker{margin-bottom:10px}
-mark{background:linear-gradient(transparent 66%,#f8a2c173 66% 94%,transparent 94%);color:inherit}
+mark{background:rgb(248 162 193 / 30%);border-radius:0.12em;color:inherit}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
 table{border-collapse:collapse;width:100%;font-size:15px;text-align:left;line-height:1.45}
 th,td{border-bottom:1px solid #e7e8f2;vertical-align:top;padding:12px 14px 12px 0;overflow-wrap:anywhere}
@@ -61,7 +61,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <tr><td>Fonts</td><td><a href="../src/index.css">src/index.css</a> imports and base rules, then <code>fontFamily</code> in Tailwind</td><td>Set <code>body</code> for all sans text and <code>display</code> for the serif. About owns <code>--handwriting</code>.</td></tr>
 <tr><td>Width &amp; page rhythm</td><td><code>.site-container</code>, <code>.page-sections</code> and <code>.page-intro</code> in index.css</td><td><a href="../src/components/Layout.tsx">Layout.tsx</a> adds top padding. Case headers have separate sizing and gaps.</td></tr>
 <tr><td>Wing, nav &amp; footer</td><td><a href="../public/marks/wing-it.svg">wing-it.svg</a>, Layout.tsx and <a href="../src/components/Footer.tsx">Footer.tsx</a></td><td><a href="../index.html">index.html</a> references the same favicon. Set nav order in <a href="../src/data/index.ts">src/data/index.ts</a>.</td></tr>
-<tr><td>Home interactions</td><td><code>[data-page="home"]</code> and <code>.sakura-highlight</code> in index.css</td><td><a href="../src/components/TimelineSection.tsx">TimelineSection.tsx</a> controls both lists. <a href="../src/components/PhotoStamp.css">PhotoStamp.css</a> owns the paper frame.</td></tr>
+<tr><td>Home interactions</td><td><code>[data-page="home"]</code> and <code>.photo-preview-text</code> in index.css</td><td><a href="../src/components/TimelineSection.tsx">TimelineSection.tsx</a> controls both lists. <a href="../src/components/PhotoStamp.css">PhotoStamp.css</a> owns the paper frame.</td></tr>
 <tr><td>Project tiles</td><td><a href="../src/components/ProjectCard.tsx">ProjectCard.tsx</a> and <code>.project-grid</code> in index.css</td><td>Shared between Home and Work. Titles come from <a href="../src/data/projectCardContent.ts">projectCardContent.ts</a>. The mobile grid overrides the image ratio and text.</td></tr>
 <tr><td>Project pages</td><td><a href="../src/components/CaseIntro.tsx">CaseIntro.tsx</a>, <a href="../src/components/CaseBullets.tsx">CaseBullets.tsx</a> and <a href="../src/components/CaseParts.tsx">CaseParts.tsx</a></td><td><a href="../src/pages/ProjectPage.tsx">ProjectPage.tsx</a> selects each layout. Edit project copy and media in data and the individual case component.</td></tr>
 <tr><td>About &amp; contact</td><td><a href="../src/pages/AboutPage.css">AboutPage.css</a>, <a href="../src/components/PhotoDiary.css">PhotoDiary.css</a>, <a href="../src/components/ContactSection.tsx">ContactSection.tsx</a></td><td>Keep the contact card and coffee sticker exclusive to About. The copy feedback lives in <a href="../src/components/EmailCopyButton.tsx">EmailCopyButton.tsx</a>.</td></tr>
@@ -92,12 +92,12 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <tr><td>Row highlight</td><td style="background:#f4f2fa;padding-left:8px">#F4F2FA</td><td style="background:#f8f3f8;padding-left:8px">#F8F3F8</td></tr>
 <tr><td>Case links</td><td colspan="2"><span style="color:#34597f;text-decoration:underline;text-decoration-color:#607ea5;text-underline-offset:4px">Slide Deck ↗</span> &nbsp; #34597F · 7.29:1 on white. Underline in #607EA5, changing to the text colour on hover.</td></tr>
 </tbody></table>
-<p class="note">Shared text hover is 5.20:1 on white. Use the row tint behind Experience and Community only. Keep the animated email confirmation transparent. Leave project titles and “view all” on white. The intro’s continuous <mark>ideas → experiences</mark> stroke uses rgb(248 162 193 / 45%) beneath navy text.</p>
+<p class="note">Shared text hover is 5.20:1 on white. Use the row tint behind Experience and Community only. Keep the animated email confirmation transparent. Leave project titles and “view all” on white. The intro’s <mark style="background:linear-gradient(transparent 64%,#f8a2c173 64% 94%,transparent 94%)">ideas → <span style="color:#34597f">experiences</span></mark> uses Geist Regular with a pink stroke under the full phrase.</p>
 </section>
 <section id="type"><p class="kicker">03 &nbsp; / &nbsp; Typography</p>
 <h2>three voices</h2>
 <div class="sample"><span style="font:400 clamp(42px,6vw,64px)/1.1 var(--display);color:#23395d">hi, i’m angela!</span><small>Instrument Serif · 400</small></div>
-<div class="sample"><span style="font-size:17px">I’m a storyteller who likes turning <mark>ideas → experiences</mark></span><small>Geist · 400 / 500 / 600</small></div>
+<div class="sample"><span style="font-size:17px">I’m a storyteller who likes turning <mark style="background:linear-gradient(transparent 64%,#f8a2c173 64% 94%,transparent 94%)">ideas → <span style="color:#34597f">experiences</span></mark></span><small>Geist · 400 / 500 / 600</small></div>
 <div class="sample"><span class="hand">the prettiest sunset hike!</span><small>Reenie Beanie · 400</small></div>
 <p style="margin-top:20px">Use the serif for titles, numbers and their units. Use Geist for sentences, controls and metadata. Handwriting belongs on photo keepsakes. Use 400 for regular copy and project cards and 600 sparingly within a sentence. Keep star bullets at 400.</p>
 <table class="wide"><thead><tr><th>Element</th><th>390px → 1280px</th><th>Current rule</th></tr></thead><tbody>
@@ -138,10 +138,10 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <tr><td>Split content</td><td>24px stacked</td><td>40px between columns</td></tr>
 </tbody></table>
 <h3>repeated components</h3>
-<div class="grid"><div><strong>Experience &amp; Community</strong><p>Use a 1px lavender rule below each heading and 48px minimum rows on desktop. Keep the logos and stars without a vertical line or slashes. The desktop highlight starts 40px into the row, leaving the logo or star clear. Keep 14px on either side of the highlighted content and a 6px radius. Preserve text positions on hover.</p></div>
+<div class="grid"><div><strong>Experience &amp; Community</strong><p>Use a 1px lavender rule below each heading and 48px minimum rows on desktop. On phones, vertically center each icon across the company, role and date. Keep the logos and stars without a vertical line or slashes. The desktop highlight starts 40px into the row, leaving the logo or star clear. Keep 14px on either side of the highlighted content and a 6px radius. Preserve text positions on hover.</p></div>
 <div><strong>Featured projects &amp; Work</strong><p>Use lowercase 15px text filters on Work. Mark the selected filter with a thin purple underline. Keep awards inside case studies. Keep two columns. On hover or keyboard focus, show a 1px skyward underline beneath the project name instantly and fade the cover to 92% opacity over 200ms. Keep text colours unchanged. Respect reduced motion. Below 640px use a 16px gutter, 36px row gap, 3:2 media and an 8px gap before the title. At 640px and up use 20px gaps and 16:9 media. Thumbnail corners are square.</p></div>
 <div><strong>Card typography</strong><p>Use Geist Regular on Home and Work at 14px below 640px and 16px at larger widths. Place the dark ink navy name and muted description inline with a small gap and allow natural wrapping.</p></div>
-<div><strong>Contact &amp; footer</strong><p>Link LinkedIn and let “inbox” copy the email address. Show the contact card with coffee on About only, with 16px padding on phones and 32px on larger screens. All other pages go straight to the footer. Keep the footer divider and left-aligned 14px greeting. Clicking the current page’s navigation link scrolls to the top without resetting filters.</p></div></div>
+<div><strong>Contact &amp; footer</strong><p>Link LinkedIn and let “inbox” copy the email address. Show the contact card with coffee on About only, with 16px padding on phones and 32px on larger screens. All other pages go straight to the footer. Keep the footer divider and left-aligned 14px credit with “this playlist” linked to Spotify. Clicking the current page’s navigation link scrolls to the top without resetting filters.</p></div></div>
 </section>
 <section id="cases"><p class="kicker">05 &nbsp; / &nbsp; Case studies</p>
 <h2>one opening, different stories</h2>
@@ -189,7 +189,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <tr><td>Page changes</td><td>Fade between pages without blur. Stagger timeline rows by 20ms.</td><td>180ms page / 280ms timeline / 600ms other entrances</td></tr>
 <tr><td>Wing</td><td>On tap, hover or keyboard focus, the stationary wing turns purple and two sakura stars grow and fade. Reduced motion keeps only the colour change.</td><td>180ms colour / 650ms stars, 120ms apart</td></tr>
 <tr><td>Touch</td><td>Keep the current page purple. Use native tap feedback on projects and tint linked timeline rows on press. Keep stickers still. Tap a gallery image to enlarge it and tap again to close.</td><td>Immediate press feedback</td></tr>
-<tr><td>Home</td><td>Hover or focus “ideas → experiences” to draw a pink oval around “experiences”. Keep the highlight and arrow still. “Mountain” and “dance studio” swap the photo.</td><td>440ms oval / 200ms photo / 150ms row tint</td></tr>
+<tr><td>Home</td><td>Hover or focus “experiences”, “mountain” or “dance studio” to swap the photo. Fade the pink beneath “experiences” into a dotted blue underline. Keep the arrow still.</td><td>200ms photo / 150ms row tint</td></tr>
 <tr><td>About</td><td>Pointer-following tilt with broad light on the opposite edge. Interest photos stay visible between adjacent rows. Only one hiking print flips at a time.</td><td>160ms tilt in / 320ms out / 450ms flip</td></tr>
 <tr><td>Diary</td><td>Animate the photo frame while doodles stay fixed. Use a native dialog with a keyboard exit.</td><td>200ms</td></tr>
 <tr><td>Cursor trail</td><td>Fine pointers on the three main pages only. Four-point stars, crescents and dust fade away.</td><td>800ms</td></tr>
@@ -209,7 +209,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 </tbody></table>
 <h3>rare colours and fonts</h3>
 <ul>
-<li><strong>Home</strong> shares <code>#845E99</code> with sitewide navigation. It also uses <code>#F8F3F8</code> and the pink highlighter. Keep their scope. The highlight, feedback and hover text each need a different lightness.</li>
+<li><strong>Home</strong> shares <code>#845E99</code> with sitewide navigation. It also uses <code>#F8F3F8</code> for timeline rows. Keep their scope. The highlight, feedback and hover text each need a different lightness.</li>
 <li><strong>About only</strong> uses Reenie Beanie and decorative <code>#111E33</code> SVG strokes. Keep the handwriting. Use ink for new decorative marks unless the deeper navy is intentional.</li>
 <li><strong>Paper details</strong> include Home’s <code>#F9FBFF</code> and <code>#7891AD</code> edge, About’s <code>#FBFBFA</code>, <code>#E9E9E7</code> and <code>#EEF4FC</code> control hover. Diary tape uses blue and lilac overlays. Keep these separate from text tokens.</li>
 <li><strong>Decoration</strong> uses <code>#718FB5</code>, <code>#B4BFCE</code> and <code>#B5A7DC</code> in HomeCursorTrail.tsx. Contact uses a flat <code>#F7FAFC</code> background. These are poor choices for small text on white.</li>

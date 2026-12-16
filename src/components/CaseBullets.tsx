@@ -8,7 +8,7 @@ export function CaseBullets({ items = [], intro = false, pinnedEvent }: CaseBull
   if (!items.length && !pinnedEvent) return null
 
   return (
-    <ul role="list" className={`grid gap-2 font-body font-normal text-primary ${intro ? 'mt-4 text-supporting' : ''}`}>
+    <ul role="list" className={`grid gap-2 font-body font-normal text-primary ${intro ? 'mt-4 text-caption max-sm:leading-5 max-sm:[&>li]:gap-1 sm:text-supporting' : ''}`}>
       {pinnedEvent && (
         <li className="flex gap-2.5">
           <svg aria-hidden="true" viewBox="0 0 16 16" className="h-[1lh] w-3.5 shrink-0" fill="currentColor">
