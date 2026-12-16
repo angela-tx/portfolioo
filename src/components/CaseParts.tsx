@@ -49,7 +49,7 @@ export function CaseFigure(props: FigureProps) {
         <img src={props.src} alt={props.alt} width={props.size?.[0]} height={props.size?.[1]}
           className={`w-full rounded-md ${props.crop ?? ''}`} loading={props.eager ? 'eager' : 'lazy'} />
       )}
-      {props.caption && <figcaption className="mt-3 text-caption leading-5 text-muted">{props.caption}</figcaption>}
+      {props.caption && <figcaption className="mt-3 text-small leading-5 text-muted sm:text-caption">{props.caption}</figcaption>}
     </figure>
   )
 }

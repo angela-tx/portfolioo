@@ -75,7 +75,7 @@
   }
 
   .case-heading {
-    @apply mb-3 text-[32px] leading-tight sm:text-[36px];
+    @apply mb-3 text-[28px] leading-tight sm:text-[36px];
   }
 
   .case-study section > :is(p, ul, ol, blockquote) + :is(p, ul, ol) {

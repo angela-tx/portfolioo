@@ -40,7 +40,7 @@ export function CaseIntro(props: CaseIntroProps) {
         )}
         <div>
           {result && <h2 className="case-heading">tl;dr</h2>}
-          <p className="whitespace-pre-line"><LinkedCopy text={story.summary} link={story.summaryLink} /></p>
+          <p className={result ? "whitespace-pre-line max-sm:text-caption" : "whitespace-pre-line"}><LinkedCopy text={story.summary} link={story.summaryLink} /></p>
         </div>
       </div>
       {'media' in props ? props.media : (
