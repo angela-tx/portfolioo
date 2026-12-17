@@ -2,7 +2,7 @@ import { allProjects, projectStories } from './index'
 import { projectCardContent } from './projectCardContent'
 
 export const origin = 'https://angelatxhuang.com'
-const image = '/midnight-close-white.png'
+const image = '/angela-huang-link-preview.png'
 const imageAlt = 'Angela Huang beside a navy hand-drawn wing on white'
 export const missing = { title: 'Page not found | Angela Huang', description: 'This page could not be found.', image, imageAlt }
 export const pages = new Map<string, typeof missing>([
