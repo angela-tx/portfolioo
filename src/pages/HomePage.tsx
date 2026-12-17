@@ -49,7 +49,7 @@ const Introduction = () => {
               {previewText('experiences')}
             </span>{' '}<br className="hidden md:block" />
             and <span className="max-md:whitespace-nowrap">products people</span>{' '}<br className="md:hidden" />connect with.
-            Outside of work, you can find me on a {previewText('mountain')} or in the{' '}
+            Outside of work, you can find{' '}<br className="md:hidden" />me on a {previewText('mountain')} or in the{' '}
             {previewText('dance studio')}.
           </p>
         </div>

@@ -385,7 +385,7 @@ export const projectStories: ProjectStory[] = [
             year: '2025',
         },
         summary:
-            'Banana Art Lab is a Richmond art studio serving 4,000 customers. In 72 hours, my team and I redesigned its website and branding to make booking DIY workshops easier.',
+            'Banana Art Lab is an art studio in Vancouver serving 4,000 customers. In 72 hours, my team and I redesigned its website and branding to make booking DIY workshops easier.',
         sections: [
             {
                 title: 'what I did!',
