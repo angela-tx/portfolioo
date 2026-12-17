@@ -1,4 +1,4 @@
-import { pages, missing } from '../data/metadata'
+import { getTabTitle } from '../data/metadata'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useLayoutEffect, type MouseEvent } from 'react'
 import { linkedInUrl, navItems } from '../data'
@@ -22,7 +22,7 @@ export const Layout = () => {
 
   useLayoutEffect(() => {
     const path = pathname.replace(/\/+$/, '') || '/'
-    document.title = (pages.get(path) ?? missing).title
+    document.title = getTabTitle(path)
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
   }, [pathname])
 

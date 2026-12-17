@@ -34,3 +34,10 @@ for (const project of allProjects) {
     imageAlt: card.name + ' — ' + card.summary,
   })
 }
+
+export function getTabTitle(path: string) {
+  const pageName = path === '/' ? 'Home'
+    : path === '/work' ? 'Projects'
+    : (pages.get(path) ?? missing).title.replace(/ \| Angela Huang$/, '')
+  return `${pageName} · Angela Huang`
+}

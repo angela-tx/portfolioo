@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { missing, origin, pages } from './src/data/metadata'
+import { getTabTitle, missing, origin, pages } from './src/data/metadata'
 
 const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
@@ -11,7 +11,7 @@ function metadata(path: string) {
   const title = escape(page.title)
   const description = escape(page.description)
   const tags = [
-    `<title>${title}</title>`,
+    `<title>${escape(getTabTitle(path))}</title>`,
     `<meta name="description" content="${description}" />`,
   ]
   if (page === missing) return [...tags, '<meta name="robots" content="noindex" />'].join('\n    ')
