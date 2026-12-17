@@ -70,7 +70,7 @@ const Header = ({ pathname }: { pathname: string }) => {
           }}
           onClick={scrollIfCurrent}
         >
-          <svg aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-visible" viewBox="0 0 44 44">
+          <svg aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-visible -scale-x-100" viewBox="0 0 44 44">
             <path strokeWidth="1.35" d="M39.6.4Q38.6 4.8 37.7 5.1L34 6.4Q37.6 7.1 38.1 8L38.9 13Q39.9 8.4 40.7 7.8L44.6 6.3Q40.7 5.7 40.3 4.6L39.6.4L39.1 2.4" />
             <path strokeWidth="1.5" d="M25.3-2.4L26 .5Q26.3 1.5 26.3 4M22.7 1.7Q24 1 29.1.3" />
           </svg>

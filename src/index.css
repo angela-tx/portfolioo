@@ -155,7 +155,7 @@
   width: 39px;
   height: 39px;
   background: theme('colors.ink');
-  mask: url('/marks/wing-it.svg') center / contain no-repeat;
+  mask: url('/marks/wing-flipped.svg') center / contain no-repeat;
   transition: background-color 180ms ease;
 }
 
