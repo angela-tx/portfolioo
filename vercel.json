@@ -1,8 +1,12 @@
 {
-  "rewrites": [
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
     {
-      "source": "/(.*)",
-      "destination": "/"
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.angelatxhuang.com" }],
+      "destination": "https://angelatxhuang.com/:path*",
+      "permanent": true
     }
   ]
 }

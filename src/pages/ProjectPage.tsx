@@ -1,3 +1,4 @@
+import { NotFound } from './NotFound'
 import { CaseFigure, CaseQuote, CaseSection, CaseSplit } from '../components/CaseParts'
 import { CaseBullets } from '../components/CaseBullets'
 import { EncoreCase } from '../components/EncoreCase'
@@ -5,14 +6,14 @@ import { SafespaceCase } from '../components/SafespaceCase'
 import { CaseIntro } from '../components/CaseIntro'
 import { BananaCase } from '../components/BananaCase'
 import { BlueprintCase } from '../components/BlueprintCase'
-import { Navigate, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { projectStories } from '../data'
 
 export const ProjectPage = () => {
   const { slug } = useParams()
   const story = projectStories.find((item) => item.id === slug)
   if (!story) {
-    return <Navigate to="/work" replace />
+    return <NotFound />
   }
 
   if (story.id === 'encore') return <EncoreCase story={story} />
@@ -114,5 +115,5 @@ export const ProjectPage = () => {
     )
   }
 
-  return <Navigate to="/work" replace />
+  return <NotFound />
 }

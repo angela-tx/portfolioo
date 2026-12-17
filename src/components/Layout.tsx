@@ -1,3 +1,4 @@
+import { pages, missing } from '../data/metadata'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useLayoutEffect, type MouseEvent } from 'react'
 import { linkedInUrl, navItems } from '../data'
@@ -20,12 +21,8 @@ export const Layout = () => {
   }, [])
 
   useLayoutEffect(() => {
-    const titles: Record<string, string> = {
-      '/': 'Angela Huang',
-      '/about': 'About Me | Angela Huang',
-      '/work': 'Work | Angela Huang',
-    }
-    document.title = titles[pathname] ?? 'Angela Huang | Portfolio'
+    const path = pathname.replace(/\/+$/, '') || '/'
+    document.title = (pages.get(path) ?? missing).title
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
   }, [pathname])
 
