@@ -36,8 +36,8 @@ for (const project of allProjects) {
 }
 
 export function getTabTitle(path: string) {
-  const pageName = path === '/' ? 'Home'
-    : path === '/work' ? 'Projects'
+  if (path === '/') return 'Angela Huang'
+  const pageName = path === '/work' ? 'Projects'
     : (pages.get(path) ?? missing).title.replace(/ \| Angela Huang$/, '')
   return `${pageName} · Angela Huang`
 }
